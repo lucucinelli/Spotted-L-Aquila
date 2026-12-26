@@ -1,14 +1,36 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import {Route, Routes} from 'react-router'
 import TopBar from './components/TopBar'
-function App() {
+import HomePage from './pages/homePage'
+import NewPostPage from './pages/newPostPage'
+import LostFoundPage from './pages/LostFoundPage'
+import ProfilePage from './pages/profilePage'
+import './App.css'
 
+import {
+  HomeIcon,
+  MapIcon,
+  PencilSquareIcon,
+} from '@heroicons/react/24/outline'
+
+
+
+function App() {
+  const navigation = [
+    { label: 'Home', Icon: HomeIcon, location: '/home' },
+    { label: 'New post', Icon: PencilSquareIcon, location: '/newPost' },
+    { label: 'Lost and Found', Icon: MapIcon,location: '/lost&found' }
+  ]
   return (
-    
-    <TopBar></TopBar>
+    <>
+      <TopBar sections={navigation} />
+      <Routes>
+        <Route path='/home' element={ <HomePage/>}/>
+        <Route path='/newPost' element={ <NewPostPage/>}/>
+        <Route path='/lost&found' element={ <LostFoundPage/>}/>
+        <Route path='/profile' element={ <ProfilePage/>}/>
+      </Routes>
+    </>
   )
 }
 
