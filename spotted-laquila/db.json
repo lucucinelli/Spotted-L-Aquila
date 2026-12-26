@@ -3,8 +3,8 @@
     {
       "id": "1",
       "title": "Studiare dopo il tramonto",
-      "content": "La biblioteca resta aperta fino a mezzanotte durante la sessione.",
-      "date": "2026-11-12",
+      "content": "La biblioteca resta aperta fino a mezzanotte durante la sessione. Porta con te una tazza e trova il tuo posto preferito.",
+      "date": "2026-12-28",
       "category": "Academic Life",
       "imageUrl": "",
       "author": "Fiona"
@@ -12,29 +12,47 @@
     {
       "id": "2",
       "title": "Cinema sotto le stelle",
-      "content": "Porta una coperta: il cineclub proietta un film nel cortile.",
-      "date": "2026-11-15",
+      "content": "Porta una coperta: il cineclub proietta un film nel cortile. Ingresso libero per tutta la community.",
+      "date": "2026-12-29",
       "category": "Community",
       "imageUrl": "",
       "author": "Marco"
     },
     {
       "id": "3",
-      "title": "Studiare dopo il tramonto",
-      "content": "La biblioteca resta aperta fino a mezzanotte durante la sessione.",
-      "date": "2026-11-12",
+      "title": "Orientamento: incontra il tuo corso",
+      "content": "Un pomeriggio per conoscere docenti, tutor e nuovi colleghi. Ti aspettiamo nell’aula magna.",
+      "date": "2026-12-30",
       "category": "Academic Life",
       "imageUrl": "",
-      "author": "Fiona"
+      "author": "Luca"
     },
     {
       "id": "4",
-      "title": "Cinema sotto le stelle",
-      "content": "Porta una coperta: il cineclub proietta un film nel cortile.",
-      "date": "2026-11-15",
+      "title": "Una giornata per il centro storico",
+      "content": "Unisciti ai volontari per una passeggiata, qualche buona idea e un piccolo gesto per la città.",
+      "date": "2027-01-03",
       "category": "Community",
       "imageUrl": "",
-      "author": "Marco"
+      "author": "Sara"
+    },
+    {
+      "id": "5",
+      "title": "Laboratorio: idee in movimento",
+      "content": "Porta un progetto, una domanda o solo curiosità: lavoriamo insieme a nuove idee per il campus.",
+      "date": "2027-01-05",
+      "category": "Academic Life",
+      "imageUrl": "",
+      "author": "Andrea"
+    },
+    {
+      "id": "6",
+      "title": "Aperitivo internazionale",
+      "content": "Lingue, musica e nuove amicizie in piazza. Ogni persona porta qualcosa da condividere.",
+      "date": "2027-01-08",
+      "category": "Community",
+      "imageUrl": "",
+      "author": "Marta"
     }
   ],
   "comments": [],

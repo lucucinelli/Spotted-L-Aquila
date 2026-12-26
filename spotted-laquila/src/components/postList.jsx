@@ -5,7 +5,7 @@ function PostList({posts}){
         <PostShow key={post.id} post = {post} />
     ))
     return (
-        <div className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:gap-5 sm:p-6">
+        <div className="grid grid-cols-1 content-start gap-4 sm:grid-cols-2 sm:gap-5">
             {renderedPosts}
         </div>
     )

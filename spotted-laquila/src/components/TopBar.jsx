@@ -9,8 +9,10 @@ function TopBar({ sections }) {
       to={location}
       // end={location === '/'} it can be used to avoid problems with the other routes
       className={({ isActive }) =>
-        `m-0 inline-flex min-h-9 flex-1 items-center justify-center gap-1 rounded-full px-2 text-xs font-medium whitespace-nowrap sm:flex-none sm:px-3 ${
-          isActive ? 'bg-amber-300 text-neutral-950' : ''
+        `m-0 inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full px-3 text-sm font-semibold whitespace-nowrap transition-colors duration-200 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 sm:flex-none sm:px-4 ${
+          isActive
+            ? 'bg-amber-300 text-neutral-950 hover:bg-amber-200'
+            : 'text-neutral-300'
         }`
       }
     >
@@ -20,37 +22,44 @@ function TopBar({ sections }) {
   ))
 
   return (
-    <header className="w-full bg-neutral-950 text-white">
-      <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-2 sm:flex-nowrap sm:gap-6 sm:px-6">
-        <div className="flex shrink-0 items-center gap-2">
-          <span className="h-9 w-8 overflow-hidden">
+    <header className="w-full bg-neutral-950 text-white shadow-lg">
+      <div className="mx-auto flex min-h-20 max-w-screen-2xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-10 md:flex-nowrap md:gap-8">
+        <div className="flex shrink-0 items-center gap-3">
+          <span className="h-14 w-12 overflow-hidden">
             <img
-              className="h-9 w-auto max-w-none object-cover object-left"
+              className="h-14 w-auto max-w-none object-cover object-left"
               src={Logo}
               alt="Spotted L'Aquila"
             />
           </span>
-          <span className="flex flex-col text-xs leading-tight">
+          <span className="flex flex-col text-sm leading-tight">
             <strong>UNIVAQ</strong>
             <span>Spotted</span>
           </span>
         </div>
 
-        <nav className="order-1 flex w-full items-center justify-between gap-1 sm:order-0 sm:w-auto">
+        <nav className="order-1 flex w-full items-center justify-between gap-2 md:order-0 md:w-auto md:flex-1 md:justify-center">
           {links}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-3">
-          <NavLink to={'/profile'} >
-            <div className="flex items-center gap-2 text-sm">
+        <div className="flex shrink-0 items-center gap-3 sm:gap-5">
+          <NavLink
+            to="/profile"
+            className="rounded-full p-1.5 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+          >
+            <div className="flex items-center gap-2 text-base">
               <span
-                className="grid h-8 w-8 place-items-center rounded-full bg-stone-700 text-xs font-semibold" aria-hidden="true" >  F </span>
-              <span className="hidden sm:inline">Fiona</span> 
-           </div>
+                className="grid h-10 w-10 place-items-center rounded-full bg-stone-700 text-sm font-semibold"
+                aria-hidden="true"
+              >
+                F
+              </span>
+              <span className="hidden sm:inline">Fiona</span>
+            </div>
           </NavLink>
-          <span className="relative grid h-8 w-6 place-items-center" aria-hidden="true">
-            <BellIcon className="h-4 w-4" />
-            <span className="absolute right-0.5 top-1 h-1.5 w-1.5 rounded-full bg-red-500" />
+          <span className="relative grid h-10 w-10 place-items-center" aria-hidden="true">
+            <BellIcon className="h-5 w-5" />
+            <span className="absolute right-1 top-1.5 h-2 w-2 rounded-full bg-red-500" />
           </span>
         </div>
       </div>
