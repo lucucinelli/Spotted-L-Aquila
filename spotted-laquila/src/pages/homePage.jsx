@@ -118,7 +118,7 @@ function HomePage() {
             <div className="max-w-3xl">
               <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/65 px-3 py-1 text-xs font-semibold text-indigo-700 shadow-sm backdrop-blur">
                 <SparklesIcon className="h-4 w-4" aria-hidden="true" />
-                Spotted L’Aquila
+                Spotted L'Aquila
               </span>
               <h1 className="!m-0 text-3xl font-bold tracking-tight !text-slate-950 sm:text-4xl">
                 La vita universitaria, tutta in un posto.
@@ -277,21 +277,6 @@ function HomePage() {
         </section>
 
         <section className="mt-8">
-          <div className="mb-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-700">
-                Il feed della community
-              </p>
-              <h2 className="!mb-0 mt-1 text-2xl font-bold !text-slate-950 sm:text-3xl">
-                Da non perdere
-              </h2>
-            </div>
-
-            <p className="text-sm font-medium text-slate-600">
-              {visiblePosts.length} post disponibili
-            </p>
-          </div>
-
           {error ? (
             <p className="rounded-2xl border border-rose-200/80 bg-white/65 p-4 text-sm text-rose-700 shadow-sm backdrop-blur-xl" role="alert">
               {error}
