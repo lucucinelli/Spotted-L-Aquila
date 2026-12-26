@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import {Route, Routes} from 'react-router'
 import TopBar from './components/TopBar'
-import HomePage from './pages/homePage'
-import NewPostPage from './pages/newPostPage'
+import HomePage from './pages/HomePage'
+import NewPostPage from './pages/NewPostPage'
 import LostFoundPage from './pages/LostFoundPage'
-import ProfilePage from './pages/profilePage'
+import ProfilePage from './pages/ProfilePage'
 import './App.css'
 
 import {
@@ -17,7 +17,7 @@ import {
 
 function App() {
   const navigation = [
-    { label: 'Home', Icon: HomeIcon, location: '/home' },
+    { label: 'Home', Icon: HomeIcon, location: '/' },
     { label: 'New post', Icon: PencilSquareIcon, location: '/newPost' },
     { label: 'Lost and Found', Icon: MapIcon,location: '/lost&found' }
   ]
@@ -25,7 +25,7 @@ function App() {
     <>
       <TopBar sections={navigation} />
       <Routes>
-        <Route path='/home' element={ <HomePage/>}/>
+        <Route path='/' element={ <HomePage/>}/>
         <Route path='/newPost' element={ <NewPostPage/>}/>
         <Route path='/lost&found' element={ <LostFoundPage/>}/>
         <Route path='/profile' element={ <ProfilePage/>}/>

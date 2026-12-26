@@ -1,5 +1,42 @@
 {
-  "posts": [],
+  "posts": [
+    {
+      "id": "1",
+      "title": "Studiare dopo il tramonto",
+      "content": "La biblioteca resta aperta fino a mezzanotte durante la sessione.",
+      "date": "2026-11-12",
+      "category": "Academic Life",
+      "imageUrl": "",
+      "author": "Fiona"
+    },
+    {
+      "id": "2",
+      "title": "Cinema sotto le stelle",
+      "content": "Porta una coperta: il cineclub proietta un film nel cortile.",
+      "date": "2026-11-15",
+      "category": "Community",
+      "imageUrl": "",
+      "author": "Marco"
+    },
+    {
+      "id": "3",
+      "title": "Studiare dopo il tramonto",
+      "content": "La biblioteca resta aperta fino a mezzanotte durante la sessione.",
+      "date": "2026-11-12",
+      "category": "Academic Life",
+      "imageUrl": "",
+      "author": "Fiona"
+    },
+    {
+      "id": "4",
+      "title": "Cinema sotto le stelle",
+      "content": "Porta una coperta: il cineclub proietta un film nel cortile.",
+      "date": "2026-11-15",
+      "category": "Community",
+      "imageUrl": "",
+      "author": "Marco"
+    }
+  ],
   "comments": [],
   "users": [],
   "favourites": []

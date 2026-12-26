@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router'
-import Logo from '../assets/logo.png'
+import Logo from '../assets/logoUnivaq.png'
 import { BellIcon } from '@heroicons/react/24/outline'
 
 function TopBar({ sections }) {
@@ -7,6 +7,7 @@ function TopBar({ sections }) {
     <NavLink
       key={location}
       to={location}
+      // end={location === '/'} it can be used to avoid problems with the other routes
       className={({ isActive }) =>
         `m-0 inline-flex min-h-9 flex-1 items-center justify-center gap-1 rounded-full px-2 text-xs font-medium whitespace-nowrap sm:flex-none sm:px-3 ${
           isActive ? 'bg-amber-300 text-neutral-950' : ''
@@ -58,3 +59,5 @@ function TopBar({ sections }) {
 }
 
 export default TopBar
+
+// TO DO: edit the profile, it's hardcoded
