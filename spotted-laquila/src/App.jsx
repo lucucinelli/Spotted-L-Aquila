@@ -1,7 +1,6 @@
 import {Route, Routes} from 'react-router'
 import TopBar from './components/TopBar'
 import HomePage from './pages/HomePage'
-import NewPostPage from './pages/NewPostPage'
 import LostFoundPage from './pages/LostFoundPage'
 import ProfilePage from './pages/ProfilePage'
 import PostPage from './pages/PostPage'
@@ -26,7 +25,7 @@ function App() {
       <TopBar sections={navigation} />
       <Routes>
         <Route path='/' element={ <HomePage/>}/>
-        <Route path='/newPost' element={ <NewPostPage/>}/>
+        {/* <Route path='/newPost' element={ <NewPostPage/>}/> */}
         <Route path='/lost&found' element={ <LostFoundPage/>}/>
         <Route path='/profile' element={ <ProfilePage/>}/>
         <Route path='/post/:id' element={ <PostPage/>}/>
