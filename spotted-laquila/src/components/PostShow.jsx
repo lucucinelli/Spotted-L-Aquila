@@ -1,4 +1,5 @@
 import classNames from 'classnames'
+import { Link } from 'react-router'
 import {
   AcademicCapIcon,
   BookmarkIcon,
@@ -97,7 +98,9 @@ function PostShow({ post }) {
           </div>
 
           <div className="flex shrink-0 flex-col items-end gap-1.5">
-            <Button type="button" size="sm" academic={academic} community={!academic}> Read post </Button>
+            <Link to={`/post/${post.id}`} className="">
+              <Button type="button" size="sm" academic={academic} community={!academic}> Read post </Button>
+            </Link>
             <div  className="flex items-center gap-1.5 text-slate-600"  aria-hidden="true">
               <HeartIcon className="h-3.5 w-3.5 text-rose-400" />
               <BookmarkIcon className="h-3.5 w-3.5" />

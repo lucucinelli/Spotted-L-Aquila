@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage'
 import NewPostPage from './pages/NewPostPage'
 import LostFoundPage from './pages/LostFoundPage'
 import ProfilePage from './pages/ProfilePage'
+import PostPage from './pages/PostPage'
 import './App.css'
 
 import {
@@ -28,6 +29,7 @@ function App() {
         <Route path='/newPost' element={ <NewPostPage/>}/>
         <Route path='/lost&found' element={ <LostFoundPage/>}/>
         <Route path='/profile' element={ <ProfilePage/>}/>
+        <Route path='/post/:id' element={ <PostPage/>}/>
       </Routes>
     </>
   )
