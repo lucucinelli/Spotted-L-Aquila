@@ -5,10 +5,10 @@ import {
   XMarkIcon,
 } from '@heroicons/react/24/outline'
 import { useEffect, useMemo, useState } from 'react'
-import classNames from 'classnames'
 import { getPostDate, isAcademicPost } from '../utils/postUtils'
 import SearchField from './SearchField'
 import DateInput from './DateInput'
+import CategoryFilter from './CategoryFilter'
 
 function FilterSearch({ posts, onVisiblePostsChange }) {
   const [searchTerm, setSearchTerm] = useState('')
@@ -24,6 +24,10 @@ function FilterSearch({ posts, onVisiblePostsChange }) {
   
   const updatedSearchTerm = (value) => {
     setSearchTerm(() => value)
+  }
+
+  const updatedActiveCategory = (category) => {
+    setActiveCategory(() => category)
   }
 
   // Snellire e al piu adattare alla tabelle 
@@ -104,37 +108,24 @@ function FilterSearch({ posts, onVisiblePostsChange }) {
             <DateInput label="Data dal" value={dateFrom}  onChange={setDateFrom}/>
             <DateInput label="Data al"  value={dateTo}  onChange={setDateTo} />
           </div>
-
+      
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap gap-2" aria-label="Filtra per categoria">
               {filters.map(({ id, label, count, Icon }) => {
                 const isActive = activeCategory === id
-
                 return (
-                  <button
+                  <CategoryFilter
                     key={id}
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() => setActiveCategory(id)}
-                    className={classNames(
-                      'inline-flex min-h-9 items-center gap-2 rounded-full border px-3 text-xs font-semibold shadow-sm backdrop-blur-xl transition',
-                      {
-                        'border-slate-900/10 bg-slate-900/90 text-white shadow-slate-900/10':
-                          isActive,
-                        'border-white/80 bg-white/40 text-slate-700 hover:bg-white/65':
-                          !isActive,
-                      },
-                    )}
-                  >
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                    {label}
-                    <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px]">
-                      {count}
-                    </span>
-                  </button>
+                    category={id}
+                    label={label}
+                    isActive={isActive}
+                    count={count}
+                    Icon={Icon}
+                    onClick={updatedActiveCategory}
+                  />
                 )
               })}
-            </div>
+            </div> 
 
             <button
               type="button"
