@@ -1,7 +1,5 @@
 import {
   AcademicCapIcon,
-  CalendarDaysIcon,
-  MagnifyingGlassIcon,
   SparklesIcon,
   UserGroupIcon,
   XMarkIcon,
@@ -9,54 +7,53 @@ import {
 import { useEffect, useMemo, useState } from 'react'
 import classNames from 'classnames'
 import { getPostDate, isAcademicPost } from '../utils/postUtils'
+import SearchField from './SearchField'
+import DateInput from './DateInput'
 
 function FilterSearch({ posts, onVisiblePostsChange }) {
-  const [activeCategory, setActiveCategory] = useState('all')
   const [searchTerm, setSearchTerm] = useState('')
   const [dateFrom, setDateFrom] = useState('')
   const [dateTo, setDateTo] = useState('')
+  
+  const [activeCategory, setActiveCategory] = useState('all')
+
 
   const academicCount = posts.filter(isAcademicPost).length
   const communityCount = posts.length - academicCount
-  const normalizedSearch = searchTerm.trim().toLocaleLowerCase('it')
+  
+  
+  const updatedSearchTerm = (value) => {
+    setSearchTerm(() => value)
+  }
 
+  // Snellire e al piu adattare alla tabelle 
   const visiblePosts = useMemo(
     () =>
       posts.filter((post) => {
-        const matchesCategory =
-          activeCategory === 'all' ||
-          (activeCategory === 'academic'
-            ? isAcademicPost(post)
-            : !isAcademicPost(post))
+        const matchesCategory = activeCategory === 'all' ||  (activeCategory === 'academic' ? isAcademicPost(post) : !isAcademicPost(post))
         const postDate = getPostDate(post)
-        const matchesDate =
-          (!dateFrom && !dateTo) ||
-          (postDate &&
-            (!dateFrom || postDate >= dateFrom) &&
-            (!dateTo || postDate <= dateTo))
+        const matchesDate = (!dateFrom && !dateTo) || (postDate && (!dateFrom || postDate >= dateFrom) && (!dateTo || postDate <= dateTo))
+        const normalizedSearch = searchTerm.trim().toLocaleLowerCase('it')
         const searchableText = [
           post.title,
           post.content,
           post.description,
-          post.author?.name || post.author,
-          typeof post.category === 'string'
-            ? post.category
-            : post.category?.name,
+          post.author,
+          post.category   
         ]
           .filter(Boolean)
           .join(' ')
           .toLocaleLowerCase('it')
-        const matchesSearch =
-          !normalizedSearch || searchableText.includes(normalizedSearch)
+        const matchesSearch = !normalizedSearch || searchableText.includes(normalizedSearch)
 
         return matchesCategory && matchesDate && matchesSearch
       }),
-    [posts, activeCategory, dateFrom, dateTo, normalizedSearch],
+    [posts, activeCategory, dateFrom, dateTo, searchTerm],
   )
 
   useEffect(() => {
     onVisiblePostsChange(visiblePosts)
-  }, [visiblePosts])
+  }, [visiblePosts, onVisiblePostsChange])
 
   const filters = [
     { id: 'all', label: 'Tutti i post', count: posts.length, Icon: SparklesIcon },
@@ -101,58 +98,11 @@ function FilterSearch({ posts, onVisiblePostsChange }) {
               <span className="text-xs font-semibold text-slate-700">
                 Parole chiave
               </span>
-              <span className="flex min-h-11 items-center gap-2 rounded-2xl border border-white/80 bg-white/45 px-3 shadow-inner backdrop-blur-2xl transition focus-within:border-indigo-300 focus-within:ring-2 focus-within:ring-indigo-200/70">
-                <MagnifyingGlassIcon
-                  className="h-4 w-4 shrink-0 text-slate-500"
-                  aria-hidden="true"
-                />
-                <input
-                  type="search"
-                  value={searchTerm}
-                  onChange={(event) => setSearchTerm(event.target.value)}
-                  placeholder="Titolo, descrizione o autore"
-                  className="min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
-                />
-              </span>
+              <SearchField value={searchTerm} onChange={updatedSearchTerm} />
             </label>
 
-            <label className="flex flex-col gap-1.5">
-              <span className="text-xs font-semibold text-slate-700">
-                Data dal
-              </span>
-              <span className="flex min-h-11 items-center gap-2 rounded-2xl border border-white/80 bg-white/45 px-3 shadow-inner backdrop-blur-2xl transition focus-within:border-indigo-300 focus-within:ring-2 focus-within:ring-indigo-200/70">
-                <CalendarDaysIcon
-                  className="h-4 w-4 shrink-0 text-slate-500"
-                  aria-hidden="true"
-                />
-                <input
-                  type="date"
-                  value={dateFrom}
-                  onChange={(event) => setDateFrom(event.target.value)}
-                  className="min-w-0 flex-1 bg-transparent text-sm text-slate-700 outline-none"
-                  aria-label="Data iniziale"
-                />
-              </span>
-            </label>
-
-            <label className="flex flex-col gap-1.5">
-              <span className="text-xs font-semibold text-slate-700">
-                Data al
-              </span>
-              <span className="flex min-h-11 items-center gap-2 rounded-2xl border border-white/80 bg-white/45 px-3 shadow-inner backdrop-blur-2xl transition focus-within:border-indigo-300 focus-within:ring-2 focus-within:ring-indigo-200/70">
-                <CalendarDaysIcon
-                  className="h-4 w-4 shrink-0 text-slate-500"
-                  aria-hidden="true"
-                />
-                <input
-                  type="date"
-                  value={dateTo}
-                  onChange={(event) => setDateTo(event.target.value)}
-                  className="min-w-0 flex-1 bg-transparent text-sm text-slate-700 outline-none"
-                  aria-label="Data finale"
-                />
-              </span>
-            </label>
+            <DateInput label="Data dal" value={dateFrom}  onChange={setDateFrom}/>
+            <DateInput label="Data al"  value={dateTo}  onChange={setDateTo} />
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">

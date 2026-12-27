@@ -1,6 +1,6 @@
 import classNames from "classnames";
 
-function Button({ children,  primary,  secondary,  success,  warning,  danger,  outline,  rounded,  size = 'md',  academic,  community,  edit,  lostAndFound,  ...rest}) {
+function Button({ children, success,  warning,  danger,  outline, size = 'md',  academic,  community,  edit,  lostAndFound,  ...rest}) {
   const classes = classNames(
     rest.className, // a className passed from outside is kept
     "inline-flex items-center justify-center gap-2 rounded-full border font-semibold shadow-sm transition-all duration-150 hover:brightness-95 active:scale-[0.98] active:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
