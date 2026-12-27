@@ -53,9 +53,28 @@
       "category": "Community",
       "imageUrl": "",
       "author": "Marta"
+    },
+    {
+      "title": "REACT EXAM APRIL 5TH",
+      "content": "new exam guys!",
+      "date": "2026-12-27",
+      "category": "Academic Life",
+      "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmNPtZl1I5YS2pG3S_burnVIa2brVoNdTRzxoJ_Emr8qrPNgsssMmWdcw&s=10",
+      "author": "Fiona",
+      "id": "qAKlUvQ0H_c"
+    },
+    {
+      "category": "Community",
+      "title": "communityyyy",
+      "content": "safjañjsfdaskjñljflakl test",
+      "date": "2026-12-12",
+      "author": "Leire",
+      "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmNPtZl1I5YS2pG3S_burnVIa2brVoNdTRzxoJ_Emr8qrPNgsssMmWdcw&s=10",
+      "id": "g3dt9d_kzNg"
     }
   ],
   "comments": [],
   "users": [],
-  "favourites": []
+  "favourites": [],
+  "$schema": "./node_modules/json-server/schema.json"
 }

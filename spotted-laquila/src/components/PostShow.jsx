@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import classNames from 'classnames'
 import {
   AcademicCapIcon,
@@ -23,6 +24,7 @@ function formatPostDate(value) {
 }
 
 function PostShow({ post }) {
+  const [imageFailed, setImageFailed] = useState(false)
   
   // Check if post contains all the required fields and provide default values if not
   
@@ -30,7 +32,7 @@ function PostShow({ post }) {
   const CategoryIcon = academic ? AcademicCapIcon : UserGroupIcon
   const categoryLabel = post.category || 'Uncategorized'
   const author = post.author || 'Anonymous'
-  const image = post.imageUrl || `https://picsum.photos/seed/${post.id }/240/320`
+  const image = post.imageUrl || `https://picsum.photos/seed/${post.id}/240/320`
   const title = post.title || 'Senza titolo'
   const description = post.content || ''
 
@@ -60,11 +62,14 @@ function PostShow({ post }) {
   return (
     <article className={cardClass}>
       <div className={imageFrameClass}>
-        <img
-          src={image}
-          alt={title}
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-        />
+        {!imageFailed && (
+          <img
+            src={image}
+            alt={title}
+            onError={() => setImageFailed(true)}
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+        )}
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col justify-between py-0.5">
