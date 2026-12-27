@@ -1,8 +1,5 @@
 export function isAcademicPost(post) {
-  const category =
-    typeof post.category === 'string'
-      ? post.category
-      : post.category?.name || ''
+  const category = post.category
 
   return category.toLowerCase().includes('academic')
 }

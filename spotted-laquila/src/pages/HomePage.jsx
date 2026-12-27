@@ -5,6 +5,8 @@ import PostList from '../components/PostList'
 import Dashboard from '../components/Dashboard'
 import FilterSearch from '../components/FilterSearch'
 import { isAcademicPost } from '../utils/postUtils'
+import { fetchPosts } from '../api/api'
+
 
 function HomePage() {
   const [posts, setPosts] = useState([])
@@ -13,19 +15,20 @@ function HomePage() {
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    fetch('http://localhost:3001/posts')
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`Richiesta fallita: ${response.status}`)
-        }
-        return response.json()
-      })
-      .then(setPosts)
-      .catch((err) => {
-        console.error('Errore nel caricamento dei post:', err)
+    setIsLoading(true)
+    const initialLoading = async () => {
+      try {
+        const fetchedPost = await fetchPosts()
+        setPosts(() => fetchedPost) 
+      } catch (error){
+        console.error('Errore nel caricamento dei post:', error)
         setError('Impossibile caricare i post. Controlla che json-server sia attivo.')
-      })
-      .finally(() => setIsLoading(false))
+        setPosts(() => [])
+      } finally {
+        setIsLoading(false)
+      }
+    }
+    initialLoading()
   }, [])
 
   const updatedVisiblePosts = (newVisiblePosts) => {

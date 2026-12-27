@@ -1,11 +1,7 @@
-import {
-  AcademicCapIcon,
-  SparklesIcon,
-  UserGroupIcon,
-  XMarkIcon,
-} from '@heroicons/react/24/outline'
+import { XMarkIcon } from '@heroicons/react/24/outline'
 import { useEffect, useMemo, useState } from 'react'
 import { getPostDate, isAcademicPost } from '../utils/postUtils'
+import { ALL_CATEGORY, ACADEMIC_CATEGORY, COMMUNITY_CATEGORY } from '../config/postCategories'
 import SearchField from './SearchField'
 import DateInput from './DateInput'
 import CategoryFilter from './CategoryFilter'
@@ -14,13 +10,18 @@ function FilterSearch({ posts, onVisiblePostsChange }) {
   const [searchTerm, setSearchTerm] = useState('')
   const [dateFrom, setDateFrom] = useState('')
   const [dateTo, setDateTo] = useState('')
+  const [activeCategory, setActiveCategory] = useState(ALL_CATEGORY.id)
   
-  const [activeCategory, setActiveCategory] = useState('all')
-
-
-  const academicCount = posts.filter(isAcademicPost).length
-  const communityCount = posts.length - academicCount
-  
+  const filters = [{
+    ...ALL_CATEGORY,
+    count: posts.length,
+  }, {
+    ...ACADEMIC_CATEGORY,
+    count: posts.filter(isAcademicPost).length,
+  }, {
+    ...COMMUNITY_CATEGORY,
+    count: posts.length - posts.filter(isAcademicPost).length,
+  }]
   
   const updatedSearchTerm = (value) => {
     setSearchTerm(() => value)
@@ -34,7 +35,7 @@ function FilterSearch({ posts, onVisiblePostsChange }) {
   const visiblePosts = useMemo(
     () =>
       posts.filter((post) => {
-        const matchesCategory = activeCategory === 'all' ||  (activeCategory === 'academic' ? isAcademicPost(post) : !isAcademicPost(post))
+        const matchesCategory = activeCategory === ALL_CATEGORY.id ||  (activeCategory === ACADEMIC_CATEGORY.id ? isAcademicPost(post) : !isAcademicPost(post))
         const postDate = getPostDate(post)
         const matchesDate = (!dateFrom && !dateTo) || (postDate && (!dateFrom || postDate >= dateFrom) && (!dateTo || postDate <= dateTo))
         const normalizedSearch = searchTerm.trim().toLocaleLowerCase('it')
@@ -58,22 +59,6 @@ function FilterSearch({ posts, onVisiblePostsChange }) {
   useEffect(() => {
     onVisiblePostsChange(visiblePosts)
   }, [visiblePosts, onVisiblePostsChange])
-
-  const filters = [
-    { id: 'all', label: 'Tutti i post', count: posts.length, Icon: SparklesIcon },
-    {
-      id: 'academic',
-      label: 'Academic Life',
-      count: academicCount,
-      Icon: AcademicCapIcon,
-    },
-    {
-      id: 'community',
-      label: 'Community',
-      count: communityCount,
-      Icon: UserGroupIcon,
-    },
-  ]
 
     return (
         <section
@@ -133,7 +118,7 @@ function FilterSearch({ posts, onVisiblePostsChange }) {
                 setSearchTerm('')
                 setDateFrom('')
                 setDateTo('')
-                setActiveCategory('all')
+                setActiveCategory(ALL_CATEGORY.id)
               }}
               className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-slate-600 transition hover:bg-white/60 hover:text-slate-900"
             >
