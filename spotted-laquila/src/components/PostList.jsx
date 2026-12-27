@@ -29,6 +29,6 @@ function PostList({posts}){
 
 export default PostList;
 
-// POST DETAIL: titolo, descrizione, data, luogo, categoria, immagine, autore, listing_price
-// POST SHOW: titolo, descrizione, data, categoria, immagine, autore
+// POST DETAIL: titolo, descrizione, data, luogo, categoria, immagine, user, listing_type
+// POST SHOW: titolo, descrizione, data, categoria, immagine, user
 
