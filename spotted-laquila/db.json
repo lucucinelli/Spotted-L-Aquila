@@ -16,7 +16,9 @@
       "date": "2026-12-29",
       "category": "Community",
       "imageUrl": "",
-      "author": "Marco"
+      "author": "Marco",
+      "listing_type": "event",
+      "price": 35237546
     },
     {
       "id": "3",
@@ -34,7 +36,9 @@
       "date": "2027-01-03",
       "category": "Community",
       "imageUrl": "",
-      "author": "Sara"
+      "author": "Sara",
+      "listing_type": "event",
+      "price": 434535
     },
     {
       "id": "5",
@@ -52,7 +56,9 @@
       "date": "2027-01-08",
       "category": "Community",
       "imageUrl": "",
-      "author": "Marta"
+      "author": "Marta",
+      "listing_type": "event",
+      "price": 353
     }
   ],
   "comments": [],

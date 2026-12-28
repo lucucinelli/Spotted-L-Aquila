@@ -1,13 +1,14 @@
 import { SparklesIcon } from '@heroicons/react/24/outline'
 import DashboardCounter from './DashboardCounter';
+import { ALL_CATEGORY, ACADEMIC_CATEGORY, COMMUNITY_CATEGORY } from '../config/postCategories';
 
 function Dashboard({ postsCount, academicCount, communityCount }) {
 
-  // richiedere queste statistiche al backend per poter generare dinamicamente le counters
+  // richiedere queste statistiche al backen, d per poter generare dinamicamente le counters
   const counters = [
-              { label: 'Post nella community', value: postsCount },
-              { label: 'Academic Life', value: academicCount },
-              { label: 'Community', value: communityCount },
+              { label: ALL_CATEGORY.label , value: postsCount },
+              { label: ACADEMIC_CATEGORY.label , value: academicCount },
+              { label: COMMUNITY_CATEGORY.label , value: communityCount },
             ];
   const renderedCounters = counters.map(({ label, value }) => (
     <DashboardCounter key={label} title={label} count={value} />
@@ -20,7 +21,7 @@ function Dashboard({ postsCount, academicCount, communityCount }) {
               <SparklesIcon className="h-4 w-4" aria-hidden="true" />
               Spotted L'Aquila
             </span>
-            <h1 className="!m-0 text-3xl font-bold tracking-tight !text-slate-950 sm:text-4xl">
+            <h1 className="m-0! text-3xl font-bold tracking-tight text-slate-950! sm:text-4xl">
               La vita universitaria, tutta in un posto.
             </h1>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-700 sm:text-base">

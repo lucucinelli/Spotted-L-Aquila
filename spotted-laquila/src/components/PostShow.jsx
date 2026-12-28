@@ -78,7 +78,7 @@ function PostShow({ post }) {
             <span  className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white/80 text-xs font-semibold text-slate-800 ring-1 ring-slate-200/80 backdrop-blur"  aria-label={author}>  {author.charAt(0).toUpperCase()}  </span>
           </div>
 
-          <h2 className="mb-1 truncate !text-sm !leading-normal font-bold !text-slate-950">
+          <h2 className="mb-1 truncate text-sm! leading-normal! font-bold text-slate-950!">
             {title}
           </h2>
           <p className="line-clamp-2 text-xs leading-snug text-slate-700">

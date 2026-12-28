@@ -17,6 +17,8 @@ const request = async (url, method = "GET", body) => {
 
 export const fetchPosts = () => request(URL);
 
+export const fetchPostById = (id) => request(`${URL}/${id}`);
+
 
 // da adattare alle nostre esigenze
 export const createPost = (title) => request(URL, "POST", { title });

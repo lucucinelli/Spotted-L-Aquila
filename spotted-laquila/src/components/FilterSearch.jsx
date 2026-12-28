@@ -69,7 +69,7 @@ function FilterSearch({ posts, onVisiblePostsChange }) {
             <div>
               <h2
                 id="post-search-title"
-                className="!m-0 text-xl font-bold !text-slate-950"
+                className="m-0! text-xl font-bold text-slate-950!"
               >
                 Cerca nella bacheca
               </h2>
