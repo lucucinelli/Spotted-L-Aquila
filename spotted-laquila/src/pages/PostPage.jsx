@@ -4,12 +4,14 @@ import { Link, useParams } from "react-router";
 import Button from "../components/Button";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import PostDetail from "../components/PostDetail";
+import SideBar from "../components/SideBar";
 
 function PostPage() {
     const { id } = useParams();
     const [post, setPost] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
+    const numberOfLikes = 0;
 
     useEffect(() => {
         const initialLoading = async () => {
@@ -46,7 +48,12 @@ function PostPage() {
                 <div className="rounded-2xl border border-white/70 bg-white/50 p-6 text-sm text-slate-600 shadow-sm backdrop-blur-xl">
                 Caricamento del post…
                 </div>
-            ) : (<PostDetail post={post} />)}
+            ) : (<div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+                    <SideBar numberOfLikes={numberOfLikes || 0} />
+                        <div className="order-1 min-w-0 flex-1 sm:order-2">
+                            <PostDetail post={post} />
+                        </div>
+                </div>)}
             </section>
         </main>
     )
