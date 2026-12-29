@@ -6,11 +6,13 @@ import { ALL_CATEGORY, ACADEMIC_CATEGORY, COMMUNITY_CATEGORY } from '../config/p
 import SearchField from './SearchField'
 import DateInput from './DateInput'
 import CategoryFilter from './CategoryFilter'
+import Dropdown from './Dropdown'
 
 function FilterSearch({ posts, onVisiblePostsChange }) {
   const [searchTerm, setSearchTerm] = useState('')
   const [dateFrom, setDateFrom] = useState('')
   const [dateTo, setDateTo] = useState('')
+  const [option, setOption] = useState(null)
   const [activeCategory, setActiveCategory] = useState(ALL_CATEGORY.id)
   
   const filters = [{
@@ -23,6 +25,13 @@ function FilterSearch({ posts, onVisiblePostsChange }) {
     ...COMMUNITY_CATEGORY,
     count: posts.length - posts.filter(isAcademicPost).length,
   }]
+
+  const options = [
+    { value: 'option1', label: 'Più recente' , icon: 'arrow-up' },
+    { value: 'option2', label: 'Meno recente' , icon: 'arrow-down' },
+    { value: 'option3', label: 'Più popolare' , icon: 'fire' },
+    { value: 'option4', label: 'Meno popolare' , icon: 'snowflake' }
+  ]
   
   const updatedSearchTerm = (value) => {
     setSearchTerm(() => value)
@@ -61,10 +70,14 @@ function FilterSearch({ posts, onVisiblePostsChange }) {
     onVisiblePostsChange(visiblePosts)
   }, [visiblePosts, onVisiblePostsChange])
 
+  const handleOptionChange = (selectedOption) => {
+    setOption(selectedOption)
+  }
+
     return (
         <section
           aria-labelledby="post-search-title"
-          className="mt-6 rounded-3xl border border-white/80 bg-white/35 p-5 shadow-[0_12px_40px_rgba(30,41,59,0.07)] backdrop-blur-2xl sm:p-6"
+          className="relative z-20 mt-6 rounded-3xl border border-white/80 bg-white/35 p-5 shadow-[0_12px_40px_rgba(30,41,59,0.07)] backdrop-blur-2xl sm:p-6"
         >
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -111,7 +124,11 @@ function FilterSearch({ posts, onVisiblePostsChange }) {
                   />
                 )
               })}
-            </div> 
+            </div>
+             <div className="flex flex-wrap gap-2">
+               <Dropdown options={options} value={option} onChange={handleOptionChange} />
+             </div>
+
 
             <button
               type="button"
