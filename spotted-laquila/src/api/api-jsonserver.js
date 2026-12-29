@@ -1,6 +1,8 @@
 // The posts, kept by json-server on your computer (npm run server).
 
-const URL = "http://localhost:3001/posts";
+const URL = "http://localhost:3001";
+const POST = "posts"
+const COMMENT = "comments"
 
 // one request, checked: fetch does not reject on 404 or 500, so we do it
 const request = async (url, method = "GET", body) => {
@@ -15,16 +17,19 @@ const request = async (url, method = "GET", body) => {
   return response.json();
 };
 
-export const fetchPosts = () => request(URL);
+export const fetchPosts = () => request(`${URL}/${POST}`);
 
-export const fetchPostById = (id) => request(`${URL}/${id}`);
+export const fetchPostById = (id) => request(`${URL}/${POST}/${id}`);
 
-
-// da adattare alle nostre esigenze
-export const createPost = (title) => request(URL, "POST", { title });
 
 // da adattare alle nostre esigenze
-export const editPost = (id, title) => request(`${URL}/${id}`, "PATCH", { title });
+export const createPost = (title) => request(`${URL}/${POST}`, "POST", { title });
 
 // da adattare alle nostre esigenze
-export const deletePost = (id) => request(`${URL}/${id}`, "DELETE");
+export const editPost = (id, title) => request(`${URL}/${POST}/${id}`, "PATCH", { title });
+
+// da adattare alle nostre esigenze
+export const deletePost = (id) => request(`${URL}/${POST}/${id}`, "DELETE");
+
+
+export const fetchCommentsByPostId = (postId) => request(`${URL}/${COMMENT}?postId=${postId}`);

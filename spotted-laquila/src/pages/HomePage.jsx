@@ -39,10 +39,7 @@ function HomePage() {
   const communityCount = posts.length - academicCount
 
   return (
-    <main className="relative isolate min-h-[calc(100svh-5rem)] overflow-hidden bg-linear-to- from-indigo-200 via-violet-50 to-sky-200 text-left">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 h-96 w-96 rounded-full bg-sky-400/45 blur-3xl" />
-      <div  aria-hidden="true"  className="pointer-events-none absolute -bottom-28 -left-24 h-96 w-96 rounded-full bg-violet-400/40 blur-3xl"/>
-
+    <main className="relative isolate min-h-[calc(100svh-5rem)] bg-transparent text-left">
       <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         
         <Dashboard  postsCount={posts.length}  academicCount={academicCount}  communityCount={communityCount}/>

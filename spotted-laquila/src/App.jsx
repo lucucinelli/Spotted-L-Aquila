@@ -23,13 +23,19 @@ function App() {
   return (
     <>
       <TopBar sections={navigation} />
-      <Routes>
-        <Route path='/' element={ <HomePage/>}/>
-        {/* <Route path='/newPost' element={ <NewPostPage/>}/> */}
-        <Route path='/lost&found' element={ <LostFoundPage/>}/>
-        <Route path='/profile' element={ <ProfilePage/>}/>
-        <Route path='/post/:id' element={ <PostPage/>}/>
-      </Routes>
+      <div className="relative isolate min-h-[calc(100svh-5rem)] overflow-hidden bg-linear-to-br from-indigo-200 via-violet-50 to-sky-200">
+        <div aria-hidden="true" className="pointer-events-none absolute right-[-6rem] top-[-7rem] z-0 h-96 w-96 rounded-full bg-sky-400/45 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute bottom-[-7rem] left-[-6rem] z-0 h-96 w-96 rounded-full bg-violet-400/40 blur-3xl" />
+        <div className="relative z-10">
+          <Routes>
+            <Route path='/' element={ <HomePage/>}/>
+            {/* <Route path='/newPost' element={ <NewPostPage/>}/> */}
+            <Route path='/lost&found' element={ <LostFoundPage/>}/>
+            <Route path='/profile' element={ <ProfilePage/>}/>
+            <Route path='/post/:id' element={ <PostPage/>}/>
+          </Routes>
+        </div>
+      </div>
     </>
   )
 }

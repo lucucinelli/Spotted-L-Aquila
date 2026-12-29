@@ -39,14 +39,14 @@ function PostDetail({ post }) {
         }
     );
     const divExClass = classNames(
-        "relative isolate mx-auto max-w-4xl overflow-hidden rounded-3xl px-5 py-6 shadow-[0_18px_50px_rgba(30,41,59,0.10)] backdrop-blur-2xl sm:px-8 sm:py-8",
+        "relative isolate mx-auto w-full min-w-0 overflow-hidden rounded-3xl px-5 py-6 shadow-[0_18px_50px_rgba(30,41,59,0.10)] backdrop-blur-2xl sm:px-8 sm:py-8 md:w-11/12 md:max-w-2xl md:justify-self-center",
         {
-            "bg-gradient-to-br from-amber-200/90 via-orange-100/90 to-slate-300/90" : academic,
-            "bg-gradient-to-br from-pink-200/90 via-rose-100/90 to-violet-200/90" : !academic
+            "bg-gradient-to-br from-amber-200 via-orange-100 to-slate-300" : academic,
+            "bg-gradient-to-br from-pink-200 via-rose-100 to-violet-200" : !academic
         }
     );
     const divIntClass = classNames(
-        "overflow-hidden rounded-2xl border bg-white/70 p-2.5 shadow-[0_14px_35px_rgba(30,41,59,0.14)] ring-1",
+        "overflow-hidden rounded-2xl border bg-white p-2.5 shadow-[0_14px_35px_rgba(30,41,59,0.14)] ring-1",
         {
             "border-white/90 ring-blue-100/50" : academic, 
             "border-white/90 ring-pink-100/50" : !academic
