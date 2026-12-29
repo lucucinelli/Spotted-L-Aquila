@@ -1,140 +1,46 @@
-import classNames from "classnames";
-import {
-  AcademicCapIcon,
-  BanknotesIcon,
-  CalendarDaysIcon,
-  MapPinIcon,
-  TagIcon,
-  UserCircleIcon,
-  UserGroupIcon,
-} from "@heroicons/react/24/outline";
-import { getPostDate, getPostPrice } from "../utils/postUtils";
+import { BanknotesIcon, TagIcon } from "@heroicons/react/24/outline";
+import { getPostPrice } from "../utils/postUtils";
 
-function PostDetail({ post }) {
+function PostDetail({ post, theme }) {
     const academic = post.category?.toLowerCase().includes("academic");
-    const CategoryIcon = academic ? AcademicCapIcon : UserGroupIcon;
-    const categoryLabel = post.category;
-    const title = post.title;
-    const description = post.content;
-    const author = post.author;
-    const location = post.location || "L'Aquila";
-    const image = post.imageUrl || `https://picsum.photos/seed/${post.id}/900/520`;
-    
     const listingType = post.listing_type;
-    const price = getPostPrice(post)
-    
-
-    const listingCardClass = classNames(
-        "flex min-w-0 flex-1 items-center gap-3 rounded-xl border px-4 py-3 shadow-sm",
-        {
-            "border-blue-100/80 bg-blue-50/70" : academic,
-            "border-pink-100/80 bg-pink-50/70" : !academic
-        }
-    );
-    const listingIconClass = classNames(
-        "h-5 w-5 shrink-0",
-        {
-            "text-blue-700" : academic,
-            "text-pink-600" : !academic
-        }
-    );
-    const divExClass = classNames(
-        "relative isolate mx-auto w-full min-w-0 overflow-hidden rounded-3xl px-5 py-6 shadow-[0_18px_50px_rgba(30,41,59,0.10)] backdrop-blur-2xl sm:px-8 sm:py-8 md:w-11/12 md:max-w-2xl md:justify-self-center",
-        {
-            "bg-gradient-to-br from-amber-200 via-orange-100 to-slate-300" : academic,
-            "bg-gradient-to-br from-pink-200 via-rose-100 to-violet-200" : !academic
-        }
-    );
-    const divIntClass = classNames(
-        "overflow-hidden rounded-2xl border bg-white p-2.5 shadow-[0_14px_35px_rgba(30,41,59,0.14)] ring-1",
-        {
-            "border-white/90 ring-blue-100/50" : academic, 
-            "border-white/90 ring-pink-100/50" : !academic
-        } 
-    );
-    const categoryClass = classNames(
-        "inline-flex items-center gap-2 text-sm font-semibold",
-        {
-            "text-blue-700" : academic,
-            "text-pink-600" : !academic
-        }
-    );
-    const chipClass = classNames(
-        "inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-slate-700 ring-1 shadow-sm backdrop-blur",
-        {
-            "bg-white/55 ring-white/70" : academic,
-            "bg-white/55 ring-pink-100/70" : !academic
-        }
-    );
+    const price = getPostPrice(post);
+    const image = post.imageUrl || `https://picsum.photos/seed/${post.id}/900/520`;
 
     return (
-        <article className={divExClass}>
-            <header className="mb-5 text-left">
-                <span className={categoryClass}>
-                    <CategoryIcon className="h-5 w-5" aria-hidden="true" />
-                    {categoryLabel}
-                </span>
-                <h1 className="mt-2 text-3xl leading-tight font-bold tracking-tight text-slate-950 sm:text-4xl">
-                    {title}
-                </h1>
-
-                <div className="mt-4 flex flex-wrap gap-2">
-                    <span className={chipClass}>
-                        <CalendarDaysIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                        {getPostDate(post)}
-                    </span>
-                    <span className={chipClass}>
-                        <MapPinIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                        {location}
-                    </span>
-                    <span className={chipClass}>
-                        <UserCircleIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                        {author}
-                    </span>
-                </div>
-            </header>
-
-            <div className={divIntClass}>
-                <img src={image} alt={title} className="h-64 w-full rounded-xl object-cover sm:h-80"/>
-                <p className="px-2 py-4 text-left text-sm leading-6 text-slate-700 sm:text-base sm:leading-7">
-                    {description}
-                </p>
-                {!academic && (listingType || price !== null) && (
-                <div className="mt-1 grid gap-3 border-t border-slate-200/70 px-2 pt-4 sm:grid-cols-2">
+        <article className={`min-w-0 rounded-2xl border bg-white/75 p-3 shadow-md backdrop-blur ${theme.card}`}>
+            <img
+                src={image}
+                alt={post.title}
+                className="aspect-video w-full rounded-xl object-cover"
+            />
+            <p className="px-1 py-4 text-sm leading-6 text-slate-700 sm:text-base">
+                {post.content}
+            </p>
+            {!academic && (listingType || price !== null) && (
+                <div className={`grid gap-3 border-t px-1 pt-4 sm:grid-cols-2 ${theme.panel}`}>
                     {listingType && (
-                    <div className={listingCardClass}>
-                        <TagIcon className={listingIconClass} aria-hidden="true" />
-                        <div className="min-w-0">
-                            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                                Tipo di annuncio
-                            </p>
-                            <p className="mt-0.5 truncate text-sm font-semibold text-slate-800">
-                                {listingType}
-                            </p>
+                        <div className={`flex items-center gap-3 rounded-xl px-3 py-2 ${theme.subtle}`}>
+                            <TagIcon className={`h-5 w-5 shrink-0 ${theme.accent}`} aria-hidden="true" />
+                            <div>
+                                <p className="text-xs font-medium text-slate-500">Tipo di annuncio</p>
+                                <p className="text-sm font-semibold text-slate-800">{listingType}</p>
+                            </div>
                         </div>
-                    </div>
                     )}
                     {price !== null && (
-                    <div className={listingCardClass}>
-                        <BanknotesIcon className={listingIconClass} aria-hidden="true" />
-                        <div className="min-w-0">
-                            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                                Prezzo
-                            </p>
-                            <p className="mt-0.5 truncate text-sm font-bold text-slate-900">
-                                {price}
-                            </p>
+                        <div className={`flex items-center gap-3 rounded-xl px-3 py-2 ${theme.subtle}`}>
+                            <BanknotesIcon className={`h-5 w-5 shrink-0 ${theme.accent}`} aria-hidden="true" />
+                            <div>
+                                <p className="text-xs font-medium text-slate-500">Prezzo</p>
+                                <p className="text-sm font-semibold text-slate-800">{price}</p>
+                            </div>
                         </div>
-                    </div>
                     )}
                 </div>
-                )}
-            </div>
+            )}
         </article>
-  );
+    );
 }
 
-export default PostDetail
-
-// category, date, location, title, description, user, image --> Academic Lif
-// category, date, location, title, description, user, image, listing_type, price --> Community Life
+export default PostDetail;

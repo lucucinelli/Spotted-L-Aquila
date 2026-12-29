@@ -1,21 +1,53 @@
 import { useEffect, useState } from "react";
-import { fetchPostById, fetchPosts } from "../api/api";
+import { fetchPostById } from "../api/api";
 import { Link, useParams } from "react-router";
 import Button from "../components/Button";
-import { ArrowLeftIcon } from "@heroicons/react/24/outline";
+import {
+    AcademicCapIcon,
+    ArrowLeftIcon,
+    CalendarDaysIcon,
+    MapPinIcon,
+    UserCircleIcon,
+    UserGroupIcon,
+} from "@heroicons/react/24/outline";
 import PostDetail from "../components/PostDetail";
 import SideBar from "../components/SideBar";
 import CommentSection from "../components/CommentSection";
-import PostList from "../components/PostList";
+import { getPostDate } from "../utils/postUtils";
+
+const POST_THEMES = {
+    academic: {
+        hero: "from-amber-100/70 via-orange-200/70 to-violet-200/70",
+        accent: "text-blue-800",
+        badge: "border-amber-200/70",
+        card: "border-amber-100 ring-1 ring-amber-100/60",
+        panel: "border-amber-100",
+        subtle: "bg-amber-50/70",
+        input: "border-amber-200 bg-amber-50/80",
+        action: "text-amber-900 hover:bg-amber-100",
+    },
+    community: {
+        hero: "from-pink-100/70 via-rose-200/70 to-violet-200/70",
+        accent: "text-pink-700",
+        badge: "border-pink-200/70",
+        card: "border-pink-100 ring-1 ring-pink-100/60",
+        panel: "border-pink-100",
+        subtle: "bg-pink-50/70",
+        input: "border-pink-200 bg-pink-50/80",
+        action: "text-pink-900 hover:bg-pink-100",
+    },
+};
 
 function PostPage() {
     const { id } = useParams();
     const [post, setPost] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
-    const [relatedPosts, setRelatedPosts] = useState([]);
-    const [relatedError, setRelatedError] = useState('');
     const numberOfLikes = 0;
+
+    const academic = post?.category?.toLowerCase().includes("academic");
+    const CategoryIcon = academic ? AcademicCapIcon : UserGroupIcon;
+    const theme = academic ? POST_THEMES.academic : POST_THEMES.community;
 
     useEffect(() => {
         const initialLoading = async () => {
@@ -33,76 +65,63 @@ function PostPage() {
         initialLoading()
     }, [id])
 
-    useEffect(() => {
-        if (!post) return;
-
-        let isCurrent = true;
-        const loadRelatedPosts = async () => {
-            setRelatedPosts([]);
-            setRelatedError('');
-            try {
-                const posts = await fetchPosts();
-                if (isCurrent) {
-                    setRelatedPosts(
-                        posts
-                            .filter((item) =>
-                                String(item.id) !== String(post.id) &&
-                                item.category?.toLowerCase() === post.category?.toLowerCase()
-                            )
-                            .slice(0, 4)
-                    );
-                }
-            } catch (error) {
-                console.error('Errore nel caricamento dei post correlati:', error);
-                if (isCurrent) {
-                    setRelatedError('Impossibile caricare i post correlati.');
-                }
-            }
-        };
-        loadRelatedPosts();
-
-        return () => {
-            isCurrent = false;
-        };
-    }, [post]);
-
     return (
-        <main className="relative isolate min-h-[calc(100svh-5rem)] bg-transparent px-4 py-5 sm:px-6 sm:py-7">
-            <div className="mx-auto flex w-full max-w-screen-2xl items-center justify-between">
-                <Link to="/" className="inline-flex w-fit">
-                    <Button outline nav className="text-sm font-semibold">
+        <main className="relative isolate min-h-screen overflow-hidden bg-linear-to-r from-indigo-200 via-violet-50 to-sky-200 text-left text-slate-900">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 h-96 w-96 rounded-full bg-sky-400/45 blur-3xl" />
+            <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-24 h-96 w-96 rounded-full bg-violet-400/40 blur-3xl" />
+            <div
+                aria-hidden="true"
+                className={`absolute inset-x-0 top-0 h-64 bg-gradient-to-r ${theme.hero}`}
+            />
+            <div className="relative mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
+                <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-800">
+                    <Button outline nav size="sm" className="border-0 bg-transparent px-0 shadow-none">
                         <ArrowLeftIcon className="h-4 w-4" aria-hidden="true" /> Back
                     </Button>
                 </Link>
-            </div>
 
-            <section className="mx-auto mt-6 w-full max-w-screen-2xl">
-            {error ? (
-                <p className="rounded-2xl border border-rose-200/80 bg-white/65 p-4 text-sm text-rose-700 shadow-sm backdrop-blur-xl" role="alert">
-                {error}
-                </p>
-            ) : isLoading ? (
-                <div className="rounded-2xl border border-white/70 bg-white/50 p-6 text-sm text-slate-600 shadow-sm backdrop-blur-xl">
-                Caricamento del post…
-                </div>
-            ) : (<div className="grid grid-cols-1 items-start gap-4 md:grid-cols-[3.5rem_minmax(0,1.7fr)_minmax(17rem,1fr)]">
-                    <SideBar numberOfLikes={numberOfLikes} />
-                    <PostDetail post={post} />
-                    <CommentSection postId={post.id} />
-                </div>)}
-                {!isLoading && !error && relatedError && (
-                    <p className="mt-6 text-sm text-rose-700" role="alert">{relatedError}</p>
+                {error ? (
+                    <p className="mt-8 rounded-2xl border border-rose-200 bg-white/80 p-4 text-sm text-rose-700" role="alert">
+                        {error}
+                    </p>
+                ) : isLoading ? (
+                    <div className="mt-8 rounded-2xl border border-white/80 bg-white/70 p-6 text-sm text-slate-600">
+                        Caricamento del post…
+                    </div>
+                ) : (
+                    <>
+                        <header className="mt-7">
+                            <span className={`inline-flex items-center gap-2 text-sm font-semibold ${theme.accent}`}>
+                                <CategoryIcon className="h-5 w-5" aria-hidden="true" />
+                                {post.category}
+                            </span>
+                            <h1 className="mt-1 text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-4xl">
+                                {post.title}
+                            </h1>
+                            <div className="mt-4 flex flex-wrap gap-2">
+                                <span className={`inline-flex items-center gap-1.5 rounded-full border bg-white/70 px-3 py-1 text-xs font-medium text-slate-700 ${theme.badge}`}>
+                                    <CalendarDaysIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                                    {getPostDate(post)}
+                                </span>
+                                <span className={`inline-flex items-center gap-1.5 rounded-full border bg-white/70 px-3 py-1 text-xs font-medium text-slate-700 ${theme.badge}`}>
+                                    <MapPinIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                                    {post.location || "L'Aquila"}
+                                </span>
+                                <span className={`inline-flex items-center gap-1.5 rounded-full border bg-white/70 px-3 py-1 text-xs font-medium text-slate-700 ${theme.badge}`}>
+                                    <UserCircleIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                                    {post.author}
+                                </span>
+                            </div>
+                        </header>
+
+                        <section className="mt-6 grid gap-4 lg:grid-cols-[3rem_minmax(0,1.6fr)_minmax(18rem,1fr)]">
+                            <SideBar numberOfLikes={numberOfLikes} />
+                            <PostDetail post={post} theme={theme} />
+                            <CommentSection postId={post.id} theme={theme} />
+                        </section>
+                    </>
                 )}
-                {!isLoading && !error && relatedPosts.length > 0 && (
-                    <section className="mt-10 border-t border-slate-200 pt-8">
-                        <PostList
-                            posts={relatedPosts}
-                            sectionLabel="Altri post della categoria"
-                            sectionTitle="Post correlati"
-                        />
-                    </section>
-                )}
-            </section>
+            </div>
         </main>
     )
 }

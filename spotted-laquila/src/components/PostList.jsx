@@ -1,10 +1,6 @@
 import PostShow from "./PostShow";
 
-function PostList({
-    posts,
-    sectionLabel = "Il feed della community",
-    sectionTitle = "Da non perdere",
-}) {
+function PostList({posts}){
     const renderedPosts = posts.map((post) => (
         <PostShow key={post.id} post = {post} />
     ))
@@ -13,10 +9,10 @@ function PostList({
             <div className="mb-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-700">
-                    {sectionLabel}
+                    Il feed della community
                     </p>
                     <h2 className="!mb-0 mt-1 text-2xl font-bold !text-slate-950 sm:text-3xl">
-                    {sectionTitle}
+                    Da non perdere
                     </h2>
                 </div>
 
