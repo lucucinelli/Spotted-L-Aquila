@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowRightIcon } from '@heroicons/react/24/outline'
 import PostList from '../components/PostList'
@@ -6,7 +6,7 @@ import Dashboard from '../components/Dashboard'
 import FilterSearch from '../components/FilterSearch'
 import { isAcademicPost } from '../utils/postUtils'
 import { fetchPosts } from '../api/api'
-
+import { restoreHomeScrollPosition } from '../utils/Scrolling'
 
 function HomePage() {
   const [posts, setPosts] = useState([])
@@ -30,6 +30,11 @@ function HomePage() {
     }
     initialLoading()
   }, [])
+
+  useLayoutEffect(() => {
+    if (isLoading || (posts.length > 0 && visiblePosts.length === 0)) return
+    restoreHomeScrollPosition()
+  }, [isLoading, posts.length, visiblePosts.length])
 
   const updatedVisiblePosts = (newVisiblePosts) => {
     setVisiblePosts(() => newVisiblePosts)

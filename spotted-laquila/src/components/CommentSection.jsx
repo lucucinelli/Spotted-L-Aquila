@@ -25,11 +25,11 @@ function CommentSection({ postId, theme }) {
     }, [postId])
 
     return (
-        <section className={`min-w-0 rounded-2xl border bg-white/75 p-4 shadow-md backdrop-blur ${theme.panel}`}>
+        <section className={`flex min-w-0 flex-col rounded-2xl border bg-white/55 p-4 shadow-lg backdrop-blur-2xl lg:min-h-[35rem] ${theme.panel}`}>
             <h2 className={`text-base font-semibold ${theme.accent}`}>
                 Commenti ({comments.length})
             </h2>
-            <div className="mt-3 max-h-80 overflow-y-auto pr-1">
+            <div className="mt-3 min-h-0 overflow-y-auto pr-1 lg:flex-1">
                 {isLoading && <p className="text-sm text-slate-500">Caricamento in corso...</p>}
                 {error && <p className="text-sm text-rose-600" role="alert">{error}</p>}
                 {!isLoading && !error && comments.length === 0 && (

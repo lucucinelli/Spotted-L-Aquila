@@ -31,6 +31,7 @@ function PostShow({ post }) {
   const CategoryIcon = academic ? AcademicCapIcon : UserGroupIcon
   const categoryLabel = post.category || 'Uncategorized'
   const author = post.author || 'Anonymous'
+  const authorImage = post.authorImageUrl || `https://picsum.photos/seed/${encodeURIComponent(author)}/80/80`
   const image = post.imageUrl || `https://picsum.photos/seed/${post.id }/240/320`
   const title = post.title || 'Senza titolo'
   const description = post.content || ''
@@ -75,7 +76,11 @@ function PostShow({ post }) {
               <CategoryIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span className="truncate">{categoryLabel}</span>
             </span>
-            <span  className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white/80 text-xs font-semibold text-slate-800 ring-1 ring-slate-200/80 backdrop-blur"  aria-label={author}>  {author.charAt(0).toUpperCase()}  </span>
+            <img
+              src={authorImage}
+              alt={author}
+              className="h-6 w-6 shrink-0 rounded-full object-cover ring-1 ring-slate-200/80"
+            />
           </div>
 
           <h2 className="mb-1 truncate text-sm! leading-normal! font-bold text-slate-950!">
@@ -98,7 +103,11 @@ function PostShow({ post }) {
           </div>
 
           <div className="flex shrink-0 flex-col items-end gap-1.5">
-            <Link to={`/post/${post.id}`} className="">
+            <Link
+              to={`/post/${post.id}`}
+              className=""
+              onClick={() => sessionStorage.setItem('homeScrollPosition', String(window.scrollY))}
+            >
               <Button type="button" size="sm" academic={academic} community={!academic}> Read post </Button>
             </Link>
             <div  className="flex items-center gap-1.5 text-slate-600"  aria-hidden="true">

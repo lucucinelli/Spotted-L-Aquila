@@ -7,7 +7,15 @@
       "date": "2026-12-28",
       "category": "Academic Life",
       "imageUrl": "",
-      "author": "Fiona"
+      "author": "Fiona",
+      "attachments": [
+        {
+          "id" : 1,
+          "name": "allegato-dimostrativo.txt",
+          "url": "/attachments/allegato-dimostrativo.txt",
+          "size": "64 B"
+        }
+      ]
     },
     {
       "id": 2,
@@ -18,7 +26,8 @@
       "imageUrl": "",
       "author": "Marco",
       "listing_type": "event",
-      "price": 35237546
+      "price": 35237546,
+      "attachments": []
     },
     {
       "id": 3,
@@ -27,7 +36,8 @@
       "date": "2026-12-30",
       "category": "Academic Life",
       "imageUrl": "",
-      "author": "Luca"
+      "author": "Luca",
+      "attachments": []
     },
     {
       "id": 4,
@@ -38,7 +48,8 @@
       "imageUrl": "",
       "author": "Sara",
       "listing_type": "event",
-      "price": 434535
+      "price": 434535,
+      "attachments": []
     },
     {
       "id": 5,
@@ -47,7 +58,8 @@
       "date": "2027-01-05",
       "category": "Academic Life",
       "imageUrl": "",
-      "author": "Andrea"
+      "author": "Andrea",
+      "attachments": []
     },
     {
       "id": 6,
@@ -58,7 +70,8 @@
       "imageUrl": "",
       "author": "Marta",
       "listing_type": "event",
-      "price": 353
+      "price": 353,
+      "attachments": []
     }
   ],
   "comments": [

@@ -1,19 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { fetchPostById } from "../api/api";
 import { Link, useParams } from "react-router";
 import Button from "../components/Button";
 import {
-    AcademicCapIcon,
     ArrowLeftIcon,
-    CalendarDaysIcon,
-    MapPinIcon,
-    UserCircleIcon,
-    UserGroupIcon,
 } from "@heroicons/react/24/outline";
-import PostDetail from "../components/PostDetail";
+import PostDetail from "../components/postDetail";
 import SideBar from "../components/SideBar";
 import CommentSection from "../components/CommentSection";
-import { getPostDate } from "../utils/postUtils";
 
 const POST_THEMES = {
     academic: {
@@ -46,8 +40,11 @@ function PostPage() {
     const numberOfLikes = 0;
 
     const academic = post?.category?.toLowerCase().includes("academic");
-    const CategoryIcon = academic ? AcademicCapIcon : UserGroupIcon;
     const theme = academic ? POST_THEMES.academic : POST_THEMES.community;
+
+    useLayoutEffect(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }, [id]);
 
     useEffect(() => {
         const initialLoading = async () => {
@@ -66,19 +63,20 @@ function PostPage() {
     }, [id])
 
     return (
-        <main className="relative isolate min-h-screen overflow-hidden bg-linear-to-r from-indigo-200 via-violet-50 to-sky-200 text-left text-slate-900">
-            <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 h-96 w-96 rounded-full bg-sky-400/45 blur-3xl" />
-            <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-24 h-96 w-96 rounded-full bg-violet-400/40 blur-3xl" />
-            <div
-                aria-hidden="true"
-                className={`absolute inset-x-0 top-0 h-64 bg-gradient-to-r ${theme.hero}`}
-            />
-            <div className="relative mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
-                <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-800">
-                    <Button outline nav size="sm" className="border-0 bg-transparent px-0 shadow-none">
-                        <ArrowLeftIcon className="h-4 w-4" aria-hidden="true" /> Back
-                    </Button>
-                </Link>
+        <main className="relative isolate min-h-screen overflow-hidden bg-linear-to-br from-amber-100 via-orange-100 to-violet-200 text-left text-slate-900">
+            <div className="relative mx-auto max-w-[92rem] px-4 py-6 pb-10 sm:px-6 lg:px-8">
+                <div className="flex items-center gap-3">
+                    <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-800">
+                        <Button outline nav size="sm" className="border-0 bg-transparent px-0 shadow-none">
+                            <ArrowLeftIcon className="h-4 w-4" aria-hidden="true" /> Back
+                        </Button>
+                    </Link>
+                    {post && (
+                        <span className="truncate text-sm text-slate-700">
+                            Dettaglio post — {post.title}
+                        </span>
+                    )}
+                </div>
 
                 {error ? (
                     <p className="mt-8 rounded-2xl border border-rose-200 bg-white/80 p-4 text-sm text-rose-700" role="alert">
@@ -89,37 +87,11 @@ function PostPage() {
                         Caricamento del post…
                     </div>
                 ) : (
-                    <>
-                        <header className="mt-7">
-                            <span className={`inline-flex items-center gap-2 text-sm font-semibold ${theme.accent}`}>
-                                <CategoryIcon className="h-5 w-5" aria-hidden="true" />
-                                {post.category}
-                            </span>
-                            <h1 className="mt-1 text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-4xl">
-                                {post.title}
-                            </h1>
-                            <div className="mt-4 flex flex-wrap gap-2">
-                                <span className={`inline-flex items-center gap-1.5 rounded-full border bg-white/70 px-3 py-1 text-xs font-medium text-slate-700 ${theme.badge}`}>
-                                    <CalendarDaysIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                                    {getPostDate(post)}
-                                </span>
-                                <span className={`inline-flex items-center gap-1.5 rounded-full border bg-white/70 px-3 py-1 text-xs font-medium text-slate-700 ${theme.badge}`}>
-                                    <MapPinIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                                    {post.location || "L'Aquila"}
-                                </span>
-                                <span className={`inline-flex items-center gap-1.5 rounded-full border bg-white/70 px-3 py-1 text-xs font-medium text-slate-700 ${theme.badge}`}>
-                                    <UserCircleIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                                    {post.author}
-                                </span>
-                            </div>
-                        </header>
-
-                        <section className="mt-6 grid gap-4 lg:grid-cols-[3rem_minmax(0,1.6fr)_minmax(18rem,1fr)]">
-                            <SideBar numberOfLikes={numberOfLikes} />
-                            <PostDetail post={post} theme={theme} />
-                            <CommentSection postId={post.id} theme={theme} />
-                        </section>
-                    </>
+                    <section className="mt-5 grid items-stretch gap-4 lg:grid-cols-[3rem_minmax(0,1.7fr)_minmax(18rem,0.8fr)] xl:gap-5">
+                        <SideBar numberOfLikes={numberOfLikes} />
+                        <PostDetail post={post} theme={theme} />
+                        <CommentSection postId={post.id} theme={theme} />
+                    </section>
                 )}
             </div>
         </main>

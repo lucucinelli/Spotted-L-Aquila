@@ -8,7 +8,7 @@ function SideBar({ numberOfLikes = 0 }) {
     return (
         <aside
             aria-label="Azioni del post"
-            className="flex h-fit w-full flex-row overflow-hidden rounded-2xl border border-slate-200 bg-white/90 shadow-sm backdrop-blur lg:w-12 lg:flex-col"
+            className="flex h-fit w-full flex-row overflow-hidden rounded-2xl border border-slate-200 bg-white/90 shadow-sm backdrop-blur lg:h-44 lg:w-12 lg:flex-col"
         >
             <div
                 aria-label={`${numberOfLikes} mi piace`}
