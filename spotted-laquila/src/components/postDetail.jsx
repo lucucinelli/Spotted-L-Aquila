@@ -7,7 +7,8 @@ import {
     TagIcon,
     UserGroupIcon,
 } from "@heroicons/react/24/outline";
-import { getPostDate, getPostPrice } from "../utils/postUtils";
+import { getDate } from "../utils/formatUtils";
+import { getPostPrice } from "../utils/postUtils";
 import Attachment from "./Attachment";
 
 function PostDetail({ post, theme }) {
@@ -43,7 +44,7 @@ function PostDetail({ post, theme }) {
                 <div className="mt-3 flex flex-wrap gap-2">
                     <span className={`inline-flex items-center gap-1.5 rounded-full border bg-white/70 px-3 py-1 text-xs font-medium text-slate-700 ${theme.badge}`}>
                         <CalendarDaysIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                        {getPostDate(post)}
+                        {getDate(post.date)}
                     </span>
                     <span className={`inline-flex items-center gap-1.5 rounded-full border bg-white/70 px-3 py-1 text-xs font-medium text-slate-700 ${theme.badge}`}>
                         <MapPinIcon className="h-3.5 w-3.5" aria-hidden="true" />

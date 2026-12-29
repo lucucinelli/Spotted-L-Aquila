@@ -1,6 +1,7 @@
 import { XMarkIcon } from '@heroicons/react/24/outline'
 import { useEffect, useMemo, useState } from 'react'
-import { getPostDate, isAcademicPost } from '../utils/postUtils'
+import { isAcademicPost } from '../utils/postUtils'
+import { getDate } from '../utils/formatUtils'
 import { ALL_CATEGORY, ACADEMIC_CATEGORY, COMMUNITY_CATEGORY } from '../config/postCategories'
 import SearchField from './SearchField'
 import DateInput from './DateInput'
@@ -36,7 +37,7 @@ function FilterSearch({ posts, onVisiblePostsChange }) {
     () =>
       posts.filter((post) => {
         const matchesCategory = activeCategory === ALL_CATEGORY.id ||  (activeCategory === ACADEMIC_CATEGORY.id ? isAcademicPost(post) : !isAcademicPost(post))
-        const postDate = getPostDate(post)
+        const postDate = getDate(post.date || post.createdAt)
         const matchesDate = (!dateFrom && !dateTo) || (postDate && (!dateFrom || postDate >= dateFrom) && (!dateTo || postDate <= dateTo))
         const normalizedSearch = searchTerm.trim().toLocaleLowerCase('it')
         const searchableText = [

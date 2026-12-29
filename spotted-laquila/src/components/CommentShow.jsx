@@ -1,8 +1,8 @@
-import { getCommentDate } from '../utils/commentUtils';
+import { getDate } from '../utils/formatUtils';
 function CommentShow({ comment, user }) {
     const username = user?.username || 'Utente';
     const initials = username.charAt(0).toUpperCase();
-    const commentDate = getCommentDate(comment);
+    const commentDate = getDate(comment.date);
 
     return (
         <div className="flex items-start gap-2">

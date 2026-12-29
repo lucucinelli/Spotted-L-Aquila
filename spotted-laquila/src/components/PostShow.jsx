@@ -8,20 +8,7 @@ import {
   UserGroupIcon,
 } from '@heroicons/react/24/outline'
 import Button from './Button'
-
-//Function to format the date of the post in a more readable way
-function formatPostDate(value) {
-  if (!value) return ''
-
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return value
-
-  // Global Object of JavaScript that allows to format the date in a more readable way, in this case in Italian
-  return new Intl.DateTimeFormat('it-IT', {
-    day: 'numeric',
-    month: 'short',
-  }).format(date)
-}
+import { formatDate } from '../utils/formatUtils'
 
 function PostShow({ post }) {
   
@@ -94,7 +81,7 @@ function PostShow({ post }) {
         <div className="mt-2 flex items-end justify-between gap-2">
           <div className="min-w-0">
             <p className="mb-1 text-xs text-slate-600">
-              {formatPostDate(post.date)}
+              {formatDate(post.date)}
             </p>
             <span className="inline-flex items-center gap-1 text-xs text-slate-700">
               <ChatBubbleLeftIcon className="h-3.5 w-3.5" aria-hidden="true" />

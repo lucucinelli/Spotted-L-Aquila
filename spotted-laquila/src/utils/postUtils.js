@@ -4,14 +4,6 @@ export function isAcademicPost(post) {
   return category.toLowerCase().includes('academic')
 }
 
-export function getPostDate(post) {
-  const value = post.date || post.createdAt
-  if (!value) return ''
-
-  const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10)
-}
-
 export function getPostPrice(post){
   const numericPrice = post.price === "" || post.price == null ? Number.NaN : Number(post.price);
   
