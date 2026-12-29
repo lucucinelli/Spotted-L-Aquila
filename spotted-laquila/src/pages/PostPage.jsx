@@ -11,7 +11,7 @@ import CommentSection from "../components/CommentSection";
 
 const POST_THEMES = {
     academic: {
-        hero: "from-amber-100/70 via-orange-200/70 to-violet-200/70",
+        hero: "from-amber-100/90 via-orange-100/90 to-violet-200",
         accent: "text-blue-800",
         badge: "border-amber-200/70",
         card: "border-amber-100 ring-1 ring-amber-100/60",
@@ -21,7 +21,7 @@ const POST_THEMES = {
         action: "text-amber-900 hover:bg-amber-100",
     },
     community: {
-        hero: "from-pink-100/70 via-rose-200/70 to-violet-200/70",
+        hero: "from-pink-100 via-rose-100 to-sky-200",
         accent: "text-pink-700",
         badge: "border-pink-200/70",
         card: "border-pink-100 ring-1 ring-pink-100/60",
@@ -37,7 +37,7 @@ function PostPage() {
     const [post, setPost] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState('');
-    const numberOfLikes = 0;
+    const [numberOfLikes] = useState(0);
 
     const academic = post?.category?.toLowerCase().includes("academic");
     const theme = academic ? POST_THEMES.academic : POST_THEMES.community;
@@ -63,7 +63,7 @@ function PostPage() {
     }, [id])
 
     return (
-        <main className="relative isolate min-h-screen overflow-hidden bg-linear-to-br from-amber-100 via-orange-100 to-violet-200 text-left text-slate-900">
+        <main className={`relative isolate min-h-screen overflow-hidden bg-linear-to-br text-left text-slate-900 ${theme.hero}`}>
             <div className="relative mx-auto max-w-[92rem] px-4 py-6 pb-10 sm:px-6 lg:px-8">
                 <div className="flex items-center gap-3">
                     <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-800">

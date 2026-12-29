@@ -19,3 +19,19 @@ export function getPostPrice(post){
           : String(post.price).trim() || null;
   return result
 }
+
+
+export function sortPosts(posts, option){
+  return posts.sort((a,b)=>{
+    switch (option){
+      case 'piu_recente':
+        return new Date(b.date).getTime() - new Date(a.date).getTime()
+      case 'meno_recente':
+        return new Date(a.date).getTime() - new Date(b.date).getTime()
+      default:
+        return 0
+    }
+  })
+  
+  
+}

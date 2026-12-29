@@ -1,6 +1,6 @@
 import { XMarkIcon } from '@heroicons/react/24/outline'
 import { useEffect, useMemo, useState } from 'react'
-import { isAcademicPost } from '../utils/postUtils'
+import { sortPosts, isAcademicPost } from '../utils/postUtils'
 import { getDate } from '../utils/formatUtils'
 import { ALL_CATEGORY, ACADEMIC_CATEGORY, COMMUNITY_CATEGORY } from '../config/postCategories'
 import SearchField from './SearchField'
@@ -27,10 +27,10 @@ function FilterSearch({ posts, onVisiblePostsChange }) {
   }]
 
   const options = [
-    { value: 'option1', label: 'Più recente' , icon: 'arrow-up' },
-    { value: 'option2', label: 'Meno recente' , icon: 'arrow-down' },
-    { value: 'option3', label: 'Più popolare' , icon: 'fire' },
-    { value: 'option4', label: 'Meno popolare' , icon: 'snowflake' }
+    { value: 'piu_recente', label: 'Più recente' , icon: 'arrow-up' },
+    { value: 'meno_recente', label: 'Meno recente' , icon: 'arrow-down' },
+    { value: 'piu_popolare', label: 'Più popolare' , icon: 'fire' },
+    { value: 'meno_popolare', label: 'Meno popolare' , icon: 'snowflake' }
   ]
   
   const updatedSearchTerm = (value) => {
@@ -43,8 +43,8 @@ function FilterSearch({ posts, onVisiblePostsChange }) {
 
   // Snellire e al piu adattare alla tabelle 
   const visiblePosts = useMemo(
-    () =>
-      posts.filter((post) => {
+    () => {
+      const filteredPosts = posts.filter((post) => {
         const matchesCategory = activeCategory === ALL_CATEGORY.id ||  (activeCategory === ACADEMIC_CATEGORY.id ? isAcademicPost(post) : !isAcademicPost(post))
         const postDate = getDate(post.date || post.createdAt)
         const matchesDate = (!dateFrom && !dateTo) || (postDate && (!dateFrom || postDate >= dateFrom) && (!dateTo || postDate <= dateTo))
@@ -60,14 +60,20 @@ function FilterSearch({ posts, onVisiblePostsChange }) {
           .join(' ')
           .toLocaleLowerCase('it')
         const matchesSearch = !normalizedSearch || searchableText.includes(normalizedSearch)
-
         return matchesCategory && matchesDate && matchesSearch
-      }),
-    [posts, activeCategory, dateFrom, dateTo, searchTerm],
+      })
+      if (option === null) {
+        return filteredPosts
+      }
+      return sortPosts(filteredPosts, option.value)
+    },
+    [posts, activeCategory, dateFrom, dateTo, searchTerm, option],
   )
+
 
   useEffect(() => {
     onVisiblePostsChange(visiblePosts)
+
   }, [visiblePosts, onVisiblePostsChange])
 
   const handleOptionChange = (selectedOption) => {
@@ -137,6 +143,7 @@ function FilterSearch({ posts, onVisiblePostsChange }) {
                 setDateFrom('')
                 setDateTo('')
                 setActiveCategory(ALL_CATEGORY.id)
+                setOption(null)
               }}
               className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-slate-600 transition hover:bg-white/60 hover:text-slate-900"
             >
