@@ -73,7 +73,6 @@ function FilterSearch({ posts, onVisiblePostsChange }) {
 
   useEffect(() => {
     onVisiblePostsChange(visiblePosts)
-
   }, [visiblePosts, onVisiblePostsChange])
 
   const handleOptionChange = (selectedOption) => {

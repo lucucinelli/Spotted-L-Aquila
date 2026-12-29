@@ -1,4 +1,4 @@
-import { SparklesIcon } from '@heroicons/react/24/outline'
+import { LightBulbIcon } from '@heroicons/react/24/outline'
 import DashboardCounter from './DashboardCounter';
 import { ALL_CATEGORY, ACADEMIC_CATEGORY, COMMUNITY_CATEGORY } from '../config/postCategories';
 
@@ -18,7 +18,7 @@ function Dashboard({ postsCount, academicCount, communityCount }) {
         <div className="flex flex-col items-center gap-6">
           <div className="max-w-3xl">
             <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/65 px-3 py-1 text-xs font-semibold text-indigo-700 shadow-sm backdrop-blur">
-              <SparklesIcon className="h-4 w-4" aria-hidden="true" />
+              <LightBulbIcon className="h-4 w-4" aria-hidden="true" />
               Spotted L'Aquila
             </span>
             <h1 className="m-0! text-3xl font-bold tracking-tight text-slate-950! sm:text-4xl">
