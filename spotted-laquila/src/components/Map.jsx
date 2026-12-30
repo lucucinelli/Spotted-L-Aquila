@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef} from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
@@ -51,7 +51,7 @@ function Map({ center = [42.3500, 13.4000], zoom = 10, markers = [] }) {
         };
     }, [center, zoom, markers]);
 
-    return <div ref={containerRef} id="map" style={{ height: '500px', width: '100%' }}></div>;
+    return <div ref={containerRef} id="map" style={{ height: '750px', width: '100%' }}></div>;
 }
 
 export default Map;
