@@ -90,6 +90,24 @@
       "author": "Leire",
       "imageUrl": "https://en.wikipedia.org/wiki/Opossum",
       "id": "uCwld9P3Pyk"
+    },
+    {
+      "category": "Academic Life",
+      "title": "Takes 2",
+      "content": "hi, this is a dummy description",
+      "date": "2026-12-12",
+      "author": "Andrea",
+      "imageUrl": "https://gratisography.com/wp-content/uploads/2025/05/gratisography-moon-robot-800x525.jpg",
+      "id": "0NYxsd8DzLY"
+    },
+    {
+      "category": "Academic Life",
+      "title": "takes 3",
+      "content": "bla bla bala vbla lva valvlablalb ablablalba",
+      "date": "2026-03-01",
+      "author": "Me",
+      "imageUrl": "",
+      "id": "rwpDI90V3fI"
     }
   ],
   "comments": [
@@ -306,5 +324,38 @@
   ],
   "users": [],
   "favourites": [],
+  "lostAndFoundObjects": [
+    {
+      "id": 1,
+      "type" : "lost",
+      "title" : "Iphone 12 Pro Max",
+      "objectType" : "phone",
+      "description" : "I lost my Iphone 12 Pro Max in the park near the university. It has a blue case and a sticker on the back.",
+      "location" : {
+        "lat" : 42.3500,
+        "lng" : 13.4000
+      },
+      "date" : "2026-12-28",
+      "status" : "pending",
+      "author" : 1,
+      "imageUrl" : "https://www.apple.com/newsroom/images/product/iphone/iphone-12-pro/Apple_iPhone-12-Pro_10132020_big.jpg.large.jpg"
+    },
+    {
+      "id": 2,
+      "type" : "found",
+      "title" : "Iphone 13 Pro Max",
+      "objectType" : "phone",
+      "description" : "I lost my Iphone 13 Pro Max in the park near the university. It has a blue case and a sticker on the back.",
+      "location" : {
+        "lat" : 42.3500,
+        "lng" : 13.4000
+      },
+      "date" : "2026-12-28",
+      "status" : "pending",
+      "author" : 1,
+      "imageUrl" : "https://www.apple.com/newsroom/images/product/iphone/iphone-12-pro/Apple_iPhone-12-Pro_10132020_big.jpg.large.jpg"
+    }
+  ],
+  
   "$schema": "./node_modules/json-server/schema.json"
 }

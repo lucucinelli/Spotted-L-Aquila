@@ -1,8 +1,8 @@
 
 
-GET http://localhost:3001/posts/1
+GET http://localhost:3001/lostAndFoundObjects/1
 
-GET http://localhost:3001/comments/1
+GET http://localhost:3001/lo/1
 
 GET http://localhost:3001/comments?postId=1
 
