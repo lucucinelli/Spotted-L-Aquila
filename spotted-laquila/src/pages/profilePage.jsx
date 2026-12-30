@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
+import { PencilSquareIcon, XMarkIcon } from '@heroicons/react/24/outline'
 import { fetchPosts } from '../api/api'
+import Button from '../components/Button'
 import ProfileAvatar from '../components/ProfileAvatar'
 
 const MAX_AVATAR_SIZE = 2 * 1024 * 1024
@@ -10,6 +12,8 @@ function ProfilePage({ profile, onProfileChange }) {
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
   const [avatarError, setAvatarError] = useState('')
+  const [isEditing, setIsEditing] = useState(false)
+  const [draftProfile, setDraftProfile] = useState(profile)
 
   useEffect(() => {
     async function loadPosts() {
@@ -34,7 +38,22 @@ function ProfilePage({ profile, onProfileChange }) {
   )
 
   function handleProfileFieldChange(event) {
-    onProfileChange({ [event.target.name]: event.target.value })
+    setDraftProfile((currentProfile) => ({
+      ...currentProfile,
+      [event.target.name]: event.target.value,
+    }))
+  }
+
+  function handleEditToggle() {
+    setDraftProfile(profile)
+    setAvatarError('')
+    setIsEditing((editing) => !editing)
+  }
+
+  function handleSaveProfile(event) {
+    event.preventDefault()
+    onProfileChange(draftProfile)
+    setIsEditing(false)
   }
 
   function handleAvatarChange(event) {
@@ -57,7 +76,10 @@ function ProfilePage({ profile, onProfileChange }) {
         setAvatarError('Could not read that image. Please try another one.')
         return
       }
-      onProfileChange({ avatarUrl: reader.result })
+      setDraftProfile((currentProfile) => ({
+        ...currentProfile,
+        avatarUrl: reader.result,
+      }))
       setAvatarError('')
     }
     reader.onerror = () => {
@@ -74,26 +96,42 @@ function ProfilePage({ profile, onProfileChange }) {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-10">
             <div className="flex shrink-0 flex-col items-center gap-3">
               <ProfileAvatar
-                src={profile.avatarUrl}
+                src={isEditing ? draftProfile.avatarUrl : profile.avatarUrl}
                 name={fullName}
                 className="h-24 w-24 text-2xl sm:h-32 sm:w-32"
               />
-              <label className="cursor-pointer text-sm font-semibold text-indigo-700 hover:text-indigo-900">
-                Change photo
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={handleAvatarChange}
-                  className="sr-only"
-                />
-              </label>
+              {isEditing && (
+                <label className="cursor-pointer text-sm font-semibold text-indigo-700 hover:text-indigo-900">
+                  Change photo
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleAvatarChange}
+                    className="sr-only"
+                  />
+                </label>
+              )}
             </div>
 
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <h1 className="m-0 text-2xl font-bold text-slate-950">
                   @{username}
                 </h1>
+                <Button
+                  type="button"
+                  outline
+                  primary
+                  size="sm"
+                  onClick={handleEditToggle}
+                  aria-label={isEditing ? 'Cancel profile editing' : 'Edit profile'}
+                  title={isEditing ? 'Cancel editing' : 'Edit profile'}
+                  className="h-10 w-10 p-0"
+                >
+                  {isEditing
+                    ? <XMarkIcon className="h-5 w-5" aria-hidden="true" />
+                    : <PencilSquareIcon className="h-5 w-5" aria-hidden="true" />}
+                </Button>
               </div>
               <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-3 text-sm text-slate-700">
                 <div>
@@ -115,9 +153,11 @@ function ProfilePage({ profile, onProfileChange }) {
                   <dd className="ml-1 inline">following</dd>
                 </div>
               </dl>
-              <p className="mt-4 font-semibold text-slate-900">{fullName}</p>
+              <p className="mt-4 font-semibold text-slate-900">
+                {isEditing ? (draftProfile.fullName.trim() || 'Your Name') : fullName}
+              </p>
               <p className="mt-1 whitespace-pre-wrap text-sm text-slate-700">
-                {profile.bio || 'Add a short description to your profile.'}
+                {(isEditing ? draftProfile.bio : profile.bio) || 'Add a short description to your profile.'}
               </p>
               {avatarError && (
                 <p className="mt-3 text-sm text-rose-700" role="alert">
@@ -127,42 +167,52 @@ function ProfilePage({ profile, onProfileChange }) {
             </div>
           </div>
 
-          <div className="mt-8 grid gap-4 border-t border-slate-200/80 pt-6 sm:grid-cols-2">
-            <label className="block">
-              <span className="text-sm font-semibold text-slate-800">Full name</span>
-              <input
-                name="fullName"
-                value={profile.fullName}
-                onChange={handleProfileFieldChange}
-                maxLength={60}
-                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white/80 px-3.5 py-3 text-sm text-slate-900 shadow-sm outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
-              />
-            </label>
-            <label className="block">
-              <span className="text-sm font-semibold text-slate-800">Username</span>
-              <input
-                name="username"
-                value={profile.username}
-                onChange={handleProfileFieldChange}
-                maxLength={30}
-                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white/80 px-3.5 py-3 text-sm text-slate-900 shadow-sm outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
-              />
-            </label>
-            <label className="block sm:col-span-2">
-              <span className="text-sm font-semibold text-slate-800">Short description</span>
-              <textarea
-                name="bio"
-                value={profile.bio}
-                onChange={handleProfileFieldChange}
-                maxLength={160}
-                rows={2}
-                className="mt-1.5 w-full resize-y rounded-xl border border-slate-200 bg-white/80 px-3.5 py-3 text-sm text-slate-900 shadow-sm outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
-              />
-            </label>
-            <p className="text-xs text-slate-500 sm:col-span-2">
-              Profile changes appear immediately in the top bar.
-            </p>
-          </div>
+          {isEditing && (
+            <form
+              onSubmit={handleSaveProfile}
+              className="mt-8 grid gap-4 border-t border-slate-200/80 pt-6 sm:grid-cols-2"
+            >
+              <label className="block">
+                <span className="text-sm font-semibold text-slate-800">Full name</span>
+                <input
+                  name="fullName"
+                  value={draftProfile.fullName}
+                  onChange={handleProfileFieldChange}
+                  maxLength={60}
+                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white/80 px-3.5 py-3 text-sm text-slate-900 shadow-sm outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
+                />
+              </label>
+              <label className="block">
+                <span className="text-sm font-semibold text-slate-800">Username</span>
+                <input
+                  name="username"
+                  value={draftProfile.username}
+                  onChange={handleProfileFieldChange}
+                  maxLength={30}
+                  className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white/80 px-3.5 py-3 text-sm text-slate-900 shadow-sm outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
+                />
+              </label>
+              <label className="block sm:col-span-2">
+                <span className="text-sm font-semibold text-slate-800">Short description</span>
+                <textarea
+                  name="bio"
+                  value={draftProfile.bio}
+                  onChange={handleProfileFieldChange}
+                  maxLength={160}
+                  rows={2}
+                  className="mt-1.5 w-full resize-y rounded-xl border border-slate-200 bg-white/80 px-3.5 py-3 text-sm text-slate-900 shadow-sm outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
+                />
+              </label>
+              <p className="text-xs text-slate-500 sm:col-span-2">
+                Profile changes appear in the top bar when saved.
+              </p>
+              <div className="flex justify-end sm:col-span-2">
+                <Button type="submit" academic>
+                  Save profile
+                </Button>
+              </div>
+            </form>
+          )}
         </section>
 
         <section className="mt-8" aria-labelledby="profile-posts-heading">
