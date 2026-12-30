@@ -8,6 +8,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { getDate } from "../utils/formatUtils";
 import { getPostPrice } from "../utils/postUtils";
+import Attachment from "./Attachment";
 
 function PostDetail({ post, theme }) {
     const academic = post.category?.toLowerCase().includes("academic");
@@ -79,6 +80,22 @@ function PostDetail({ post, theme }) {
                             </div>
                         )}
                     </div>
+                )}
+                {post.attachments?.length > 0 && (
+                    <section className={`mt-5 border-t pt-4 ${theme.panel}`}>
+                        <h2 className={`mb-2 text-sm font-semibold ${theme.accent}`}>
+                            Attachments
+                        </h2>
+                        <ul className="space-y-2">
+                            {post.attachments.map((attachment) => (
+                                <Attachment
+                                    key={attachment.id ?? attachment.url}
+                                    attachment={attachment}
+                                    theme={theme}
+                                />
+                            ))}
+                        </ul>
+                    </section>
                 )}
             </div>
         </article>

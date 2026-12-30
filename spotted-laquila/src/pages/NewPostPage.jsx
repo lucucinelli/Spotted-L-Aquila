@@ -1,11 +1,71 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
+import {
+  AcademicCapIcon,
+  CheckCircleIcon,
+  MagnifyingGlassIcon,
+  UserGroupIcon,
+} from '@heroicons/react/24/outline'
 import { createPost } from '../api/api'
 import Button from '../components/Button'
 import DateInput from '../components/DateInput'
 
-// Keep the form state in the same shape as a post, then send only the fields
-// the API expects when the form is submitted.
+const categories = [
+  {
+    value: 'Academic Life',
+    description: 'Courses, exams, university news, and academic opportunities.',
+    Icon: AcademicCapIcon,
+  },
+  {
+    value: 'Community',
+    label: 'Community Support',
+    description: 'Student marketplace, housing, jobs, and useful services.',
+    Icon: UserGroupIcon,
+  },
+  {
+    value: 'Lost',
+    label: 'Lost objects',
+    description: 'Tell the community about an item you have lost.',
+    Icon: MagnifyingGlassIcon,
+  },
+  {
+    value: 'Found',
+    label: 'Found objects',
+    description: 'Help someone reconnect with an item you found.',
+    Icon: CheckCircleIcon,
+  },
+]
+
+const MAX_ATTACHMENT_SIZE = 5 * 1024 * 1024
+
+function formatFileSize(size) {
+  if (size < 1024) return `${size} B`
+  if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`
+  return `${(size / (1024 * 1024)).toFixed(1)} MB`
+}
+
+function fileToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        resolve(reader.result)
+      } else {
+        const error = new Error(`Could not read attachment "${file.name}".`)
+        error.name = 'AttachmentReadError'
+        reject(error)
+      }
+    }
+    reader.onerror = () => {
+      const error = new Error(`Could not read attachment "${file.name}".`)
+      error.name = 'AttachmentReadError'
+      reject(error)
+    }
+    reader.readAsDataURL(file)
+  })
+}
+
+// Keep post fields in form state; attachment metadata is built on submission.
 const initialForm = {
   category: '',
   title: '',
@@ -22,6 +82,9 @@ function NewPostPage() {
   const [message, setMessage] = useState('')
   const [submissionFailed, setSubmissionFailed] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [selectedFiles, setSelectedFiles] = useState([])
+  const [createdPostId, setCreatedPostId] = useState(null)
+  const [attachmentInputKey, setAttachmentInputKey] = useState(0)
 
   // Lost and Found posts need a location; other categories do not.
   const isLostOrFound = form.category === 'Lost' || form.category === 'Found'
@@ -37,6 +100,24 @@ function NewPostPage() {
     }))
     setMessage('')
     setSubmissionFailed(false)
+    setCreatedPostId(null)
+  }
+
+  function handleAttachmentChange(event) {
+    const files = Array.from(event.target.files || [])
+    const oversizedFile = files.find((file) => file.size > MAX_ATTACHMENT_SIZE)
+    setSelectedFiles(files)
+    if (oversizedFile) {
+      setErrors((currentErrors) => ({
+        ...currentErrors,
+        attachments: `${oversizedFile.name} is larger than the 5 MB limit.`,
+      }))
+    } else {
+      setErrors((currentErrors) => ({ ...currentErrors, attachments: '' }))
+    }
+    setMessage('')
+    setSubmissionFailed(false)
+    setCreatedPostId(null)
   }
 
   function validateForm() {
@@ -48,6 +129,9 @@ function NewPostPage() {
     if (!form.author.trim()) formErrors.author = 'Enter your name.'
     if (isLostOrFound && !form.location.trim()) {
       formErrors.location = 'Enter where the item was lost or found.'
+    }
+    if (selectedFiles.some((file) => file.size > MAX_ATTACHMENT_SIZE)) {
+      formErrors.attachments = 'Each attachment must be 5 MB or smaller.'
     }
 
     // Image links are optional, but provided links must use a web protocol.
@@ -71,30 +155,47 @@ function NewPostPage() {
     setErrors(formErrors)
     if (Object.keys(formErrors).length > 0) return
 
-    // Trim free-text fields and omit location for categories that do not use it.
-    const post = {
-      category: form.category,
-      title: form.title.trim(),
-      content: form.content.trim(),
-      date: form.date,
-      author: form.author.trim(),
-      imageUrl: form.imageUrl.trim(),
-      ...(isLostOrFound ? { location: form.location.trim() } : {}),
-    }
-
     setIsSubmitting(true)
     setMessage('')
     setSubmissionFailed(false)
+    setCreatedPostId(null)
 
+    let failureMessage = 'Could not publish the post. Check that json-server is running.'
     try {
+      // Persist file contents with the post so downloads work without a separate upload service.
+      const attachments = await Promise.all(
+        selectedFiles.map(async (file, index) => ({
+          id: `${Date.now()}-${index}`,
+          name: file.name,
+          url: await fileToDataUrl(file),
+          size: formatFileSize(file.size),
+        })),
+      )
+      const post = {
+        category: form.category,
+        title: form.title.trim(),
+        content: form.content.trim(),
+        date: form.date,
+        author: form.author.trim(),
+        imageUrl: form.imageUrl.trim(),
+        attachments,
+        ...(isLostOrFound ? { location: form.location.trim() } : {}),
+      }
+
       // Keep network requests in the shared API module, like the other pages.
       const savedPost = await createPost(post)
       setMessage(`"${savedPost.title}" was published successfully.`)
+      setCreatedPostId(savedPost.id)
       setForm(initialForm)
+      setSelectedFiles([])
+      setAttachmentInputKey((key) => key + 1)
       setErrors({})
     } catch (error) {
-      console.error('Error creating post:', error)
-      setMessage('Could not publish the post. Check that json-server is running.')
+      console.error('Error creating post or reading attachment:', error)
+      if (error instanceof Error && error.name === 'AttachmentReadError') {
+        failureMessage = 'Could not read the selected attachment. Please choose it again.'
+      }
+      setMessage(failureMessage)
       setSubmissionFailed(true)
     } finally {
       setIsSubmitting(false)
@@ -130,6 +231,17 @@ function NewPostPage() {
             role={submissionFailed ? 'alert' : 'status'}
           >
             {message}
+            {!submissionFailed && createdPostId != null && (
+              <>
+                {' '}
+                <Link
+                  to={`/post/${createdPostId}`}
+                  className="font-semibold underline underline-offset-2 hover:text-emerald-950"
+                >
+                  See post
+                </Link>
+              </>
+            )}
           </p>
         )}
 
@@ -139,27 +251,51 @@ function NewPostPage() {
           className="rounded-3xl border border-white/80 bg-white/55 p-5 shadow-[0_12px_40px_rgba(30,41,59,0.09)] backdrop-blur-2xl sm:p-8"
         >
           <div className="grid gap-5 sm:grid-cols-2">
-            <label className="block sm:col-span-2">
-              <span className="text-sm font-semibold text-slate-800">
+            <fieldset
+              className="sm:col-span-2"
+              aria-invalid={Boolean(errors.category)}
+              aria-describedby={errors.category ? 'category-error' : undefined}
+            >
+              <legend className="text-sm font-semibold text-slate-800">
                 Category *
-              </span>
-              <select
-                name="category"
-                value={form.category}
-                onChange={handleChange}
-                className={inputClassName}
-                aria-invalid={Boolean(errors.category)}
-              >
-                <option value="">Choose a category</option>
-                <option value="Academic Life">Academic Life</option>
-                <option value="Community">Community</option>
-                <option value="Lost">Lost</option>
-                <option value="Found">Found</option>
-              </select>
+              </legend>
+              <div className="mt-1.5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {categories.map(({ value, label = value, description, Icon }) => {
+                  const isSelected = form.category === value
+                  return (
+                    <Button
+                      key={value}
+                      type="button"
+                      aria-pressed={isSelected}
+                      academic={value === 'Academic Life'}
+                      community={value === 'Community'}
+                      lostAndFound={value === 'Lost'}
+                      success={value === 'Found'}
+                      outline={!isSelected}
+                      onClick={() => handleChange({
+                        target: { name: 'category', value },
+                      })}
+                      className="h-auto min-h-28 w-full flex-col whitespace-normal rounded-2xl px-3 py-3 text-center"
+                    >
+                      <span className="flex items-center gap-2">
+                        <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                        {label}
+                      </span>
+                      <span className={`text-xs font-normal leading-snug ${
+                        isSelected ? 'text-white/90' : 'text-slate-600'
+                      }`}>
+                        {description}
+                      </span>
+                    </Button>
+                  )
+                })}
+              </div>
               {errors.category && (
-                <p className={errorClassName} role="alert">{errors.category}</p>
+                <p id="category-error" className={errorClassName} role="alert">
+                  {errors.category}
+                </p>
               )}
-            </label>
+            </fieldset>
 
             <label className="block sm:col-span-2">
               <span className="text-sm font-semibold text-slate-800">Title *</span>
@@ -203,6 +339,7 @@ function NewPostPage() {
                   setErrors((currentErrors) => ({ ...currentErrors, date: '' }))
                   setMessage('')
                   setSubmissionFailed(false)
+                  setCreatedPostId(null)
                 }}
               />
               {errors.date && (
@@ -258,6 +395,39 @@ function NewPostPage() {
               />
               {errors.imageUrl && (
                 <p className={errorClassName} role="alert">{errors.imageUrl}</p>
+              )}
+            </label>
+
+            <label className="block sm:col-span-2">
+              <span className="text-sm font-semibold text-slate-800">
+                Attachments (optional)
+              </span>
+              <input
+                key={attachmentInputKey}
+                type="file"
+                name="attachments"
+                multiple
+                onChange={handleAttachmentChange}
+                className={`${inputClassName} file:mr-3 file:rounded-lg file:border-0 file:bg-indigo-100 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-indigo-800`}
+                aria-invalid={Boolean(errors.attachments)}
+                aria-describedby={errors.attachments ? 'attachment-error' : 'attachment-help'}
+              />
+              <p id="attachment-help" className="mt-1 text-xs text-slate-600">
+                Add one or more files, up to 5 MB each.
+              </p>
+              {selectedFiles.length > 0 && (
+                <ul className="mt-2 space-y-1 text-sm text-slate-700">
+                  {selectedFiles.map((file) => (
+                    <li key={`${file.name}-${file.lastModified}`}>
+                      {file.name} <span className="text-slate-500">({formatFileSize(file.size)})</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {errors.attachments && (
+                <p id="attachment-error" className={errorClassName} role="alert">
+                  {errors.attachments}
+                </p>
               )}
             </label>
           </div>
