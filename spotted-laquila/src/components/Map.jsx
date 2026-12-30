@@ -1,45 +1,57 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
-export function Map({ center, zoom, markers = [] }) {
+function Map({ center = [42.3500, 13.4000], zoom = 10, markers = [] }) {
+    // Riferimento al contenitore della mappa
     const containerRef = useRef(null);
+    // Riferimento alla mappa Leaflet
     const mapRef = useRef(null);
-    const markersLayerRef = useRef(null);
 
     useEffect(() => {
-        const map = L.map(containerRef.current).setView(center, zoom);
+        // Evita di ricreare la mappa se è già stata creata oppure se il contenitore non è disponibile
+        if (!containerRef.current || mapRef.current) return;
 
+        // Creazione della mappa con centro e zoom specificati
+        const map = L.map(containerRef.current, {
+            center,
+            zoom,
+            zoomControl: false,
+        });
+        // sposto il controllo dello zoom in basso a destra
+        L.control.zoom({ position: 'bottomright' }).addTo(map);
+        
+        // Utilizzo di OpenStreetMap come layer di base
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            minZoom: 7,
+            maxZoom: 18,
+            attribution: '&copy; OpenStreetMap contributors'
         }).addTo(map);
+        
+        
+        // Aggiunta dei marker alla mappa
+        markers.forEach(marker => {
+            const color = marker.type === 'lost' ? '#dc2626' : '#2563eb';
 
-        const markersLayer = L.layerGroup().addTo(map);
+            L.circleMarker(marker.location, {
+                radius: 8,
+                color,
+                fillColor: color,
+                fillOpacity: 1,
+                weight: 2,
+            }).addTo(map);
+        });
+
+        // Salvataggio del riferimento alla mappa per eventuali aggiornamenti futuri
         mapRef.current = map;
-        markersLayerRef.current = markersLayer;
-
+        
         return () => {
             map.remove();
             mapRef.current = null;
-            markersLayerRef.current = null;
         };
-    }, []);
+    }, [center, zoom, markers]);
 
-    useEffect(() => {
-        mapRef.current?.setView(center, zoom);
-    }, [center, zoom]);
-
-    useEffect(() => {
-        const markersLayer = markersLayerRef.current;
-        if (!markersLayer) return;
-
-        markersLayer.clearLayers();
-        markers.forEach(marker => {
-            L.marker(marker.location).addTo(markersLayer);
-        });
-    }, [markers]);
-
-    return <div ref={containerRef} style={{ height: '500px', width: '100%' }} />;
+    return <div ref={containerRef} id="map" style={{ height: '500px', width: '100%' }}></div>;
 }
 
 export default Map;

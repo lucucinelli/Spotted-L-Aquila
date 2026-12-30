@@ -363,15 +363,165 @@
       "type" : "found",
       "title" : "Iphone 13 Pro Max",
       "objectType" : "phone",
-      "description" : "I lost my Iphone 13 Pro Max in the park near the university. It has a blue case and a sticker on the back.",
+      "description" : "I found my Iphone 13 Pro Max in the park near the university. It has a blue case and a sticker on the back.",
       "location" : {
-        "lat" : 42.3500,
+        "lat" : 42.3700,
         "lng" : 13.4000
       },
       "date" : "2026-12-28",
       "status" : "pending",
       "author" : 1,
       "imageUrl" : "https://www.apple.com/newsroom/images/product/iphone/iphone-12-pro/Apple_iPhone-12-Pro_10132020_big.jpg.large.jpg"
+    },
+    {
+      "id": 3,
+      "type": "lost",
+      "title": "Mazzuolo di chiavi",
+      "objectType": "keys",
+      "description": "Ho smarrito un mazzo di chiavi vicino al polo universitario di Coppito.",
+      "location": {
+        "lat": 42.3745,
+        "lng": 13.3544
+      },
+      "date": "2026-12-27",
+      "status": "pending",
+      "author": 1,
+      "imageUrl": ""
+    },
+    {
+      "id": 4,
+      "type": "found",
+      "title": "Zaino nero",
+      "objectType": "bag",
+      "description": "Trovato uno zaino nero nei pressi del parco di Pettino.",
+      "location": {
+        "lat": 42.3730,
+        "lng": 13.3830
+      },
+      "date": "2026-12-26",
+      "status": "pending",
+      "author": 1,
+      "imageUrl": ""
+    },
+    {
+      "id": 5,
+      "type": "lost",
+      "title": "Portafoglio marrone",
+      "objectType": "wallet",
+      "description": "Ho perso un portafoglio marrone nel centro di Paganica.",
+      "location": {
+        "lat": 42.3550,
+        "lng": 13.4760
+      },
+      "date": "2026-12-25",
+      "status": "pending",
+      "author": 1,
+      "imageUrl": ""
+    },
+    {
+      "id": 6,
+      "type": "found",
+      "title": "Auricolari wireless",
+      "objectType": "earbuds",
+      "description": "Trovati degli auricolari wireless vicino alla zona commerciale di Bazzano.",
+      "location": {
+        "lat": 42.3430,
+        "lng": 13.4650
+      },
+      "date": "2026-12-24",
+      "status": "pending",
+      "author": 1,
+      "imageUrl": ""
+    },
+    {
+      "id": 7,
+      "type": "lost",
+      "title": "Occhiali da vista",
+      "objectType": "glasses",
+      "description": "Ho smarrito un paio di occhiali da vista con montatura scura a Sassa.",
+      "location": {
+        "lat": 42.3750,
+        "lng": 13.2860
+      },
+      "date": "2026-12-23",
+      "status": "pending",
+      "author": 1,
+      "imageUrl": ""
+    },
+    {
+      "id": 8,
+      "type": "found",
+      "title": "Borraccia blu",
+      "objectType": "bottle",
+      "description": "Trovata una borraccia blu nella zona di Roio.",
+      "location": {
+        "lat": 42.3300,
+        "lng": 13.3820
+      },
+      "date": "2026-12-22",
+      "status": "pending",
+      "author": 1,
+      "imageUrl": ""
+    },
+    {
+      "id": 9,
+      "type": "lost",
+      "title": "Tessera universitaria",
+      "objectType": "card",
+      "description": "Ho perso la tessera universitaria lungo la strada per Onna.",
+      "location": {
+        "lat": 42.3250,
+        "lng": 13.4860
+      },
+      "date": "2026-12-21",
+      "status": "pending",
+      "author": 1,
+      "imageUrl": ""
+    },
+    {
+      "id": 10,
+      "type": "found",
+      "title": "Ombrello pieghevole",
+      "objectType": "umbrella",
+      "description": "Trovato un ombrello pieghevole vicino alla piazza di Fossa.",
+      "location": {
+        "lat": 42.2970,
+        "lng": 13.4890
+      },
+      "date": "2026-12-20",
+      "status": "pending",
+      "author": 1,
+      "imageUrl": ""
+    },
+    {
+      "id": 11,
+      "type": "lost",
+      "title": "Guanto invernale",
+      "objectType": "glove",
+      "description": "Ho smarrito un guanto invernale nei pressi del centro di Pizzoli.",
+      "location": {
+        "lat": 42.4360,
+        "lng": 13.2960
+      },
+      "date": "2026-12-19",
+      "status": "pending",
+      "author": 1,
+      "imageUrl": ""
+    },
+    {
+      "id": 12,
+      "type": "found",
+      "title": "Custodia per tablet",
+      "objectType": "tablet_case",
+      "description": "Trovata una custodia per tablet nella zona di Assergi.",
+      "location": {
+        "lat": 42.4230,
+        "lng": 13.5060
+      },
+      "date": "2026-12-18",
+      "status": "pending",
+      "author": 1,
+      "imageUrl": ""
     }
   ],
   

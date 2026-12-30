@@ -1,4 +1,4 @@
-import { Map } from "../components/Map"
+import Map from "../components/Map"
 import { fecthLostAndFoundObjects } from "../api/api";
 import { useEffect, useState } from "react";
 
@@ -17,10 +17,8 @@ function LostFoundPage(){
         fetchData();
     }, []);
 
-    console.log("Lost and Found Objects:", lostAndFoundObjects);
-
     return(<>
-        <Map markers={lostAndFoundObjects} center={[42.3500, 13.4000]} zoom={13} />
+        <Map markers={lostAndFoundObjects} />
     </>)
 }
 export default LostFoundPage
