@@ -1,7 +1,7 @@
 {
   "posts": [
     {
-      "id": 1,
+      "id": "1",
       "title": "Studiare dopo il tramonto",
       "content": "La biblioteca resta aperta fino a mezzanotte durante la sessione. Porta con te una tazza e trova il tuo posto preferito.",
       "date": "2026-12-28",
@@ -10,7 +10,7 @@
       "author": "Fiona",
       "attachments": [
         {
-          "id" : 1,
+          "id": 1,
           "name": "allegato-dimostrativo.txt",
           "url": "/attachments/allegato-dimostrativo.txt",
           "size": "64 B"
@@ -18,7 +18,7 @@
       ]
     },
     {
-      "id": 2,
+      "id": "2",
       "title": "Cinema sotto le stelle",
       "content": "Porta una coperta: il cineclub proietta un film nel cortile. Ingresso libero per tutta la community.",
       "date": "2026-12-29",
@@ -30,7 +30,7 @@
       "attachments": []
     },
     {
-      "id": 3,
+      "id": "3",
       "title": "Orientamento: incontra il tuo corso",
       "content": "Un pomeriggio per conoscere docenti, tutor e nuovi colleghi. Ti aspettiamo nell’aula magna.",
       "date": "2026-12-30",
@@ -40,7 +40,7 @@
       "attachments": []
     },
     {
-      "id": 4,
+      "id": "4",
       "title": "Una giornata per il centro storico",
       "content": "Unisciti ai volontari per una passeggiata, qualche buona idea e un piccolo gesto per la città.",
       "date": "2027-01-03",
@@ -52,7 +52,7 @@
       "attachments": []
     },
     {
-      "id": 5,
+      "id": "5",
       "title": "Laboratorio: idee in movimento",
       "content": "Porta un progetto, una domanda o solo curiosità: lavoriamo insieme a nuove idee per il campus.",
       "date": "2027-01-05",
@@ -62,7 +62,7 @@
       "attachments": []
     },
     {
-      "id": 6,
+      "id": "6",
       "title": "Aperitivo internazionale",
       "content": "Lingue, musica e nuove amicizie in piazza. Ogni persona porta qualcosa da condividere.",
       "date": "2027-01-08",
@@ -72,214 +72,232 @@
       "listing_type": "event",
       "price": 353,
       "attachments": []
+    },
+    {
+      "category": "Academic Life",
+      "title": "Remember to bring your calculators to tomorrow's test!",
+      "content": "Very important PSA.",
+      "date": "2026-12-30",
+      "author": "Leire",
+      "imageUrl": "https://m.media-amazon.com/images/I/81JikRw3uLL.jpg",
+      "id": "Yv60tFgJraA"
+    },
+    {
+      "category": "Community",
+      "title": "This is a test.",
+      "content": "hi community i am testing.",
+      "date": "2026-12-31",
+      "author": "Leire",
+      "imageUrl": "https://en.wikipedia.org/wiki/Opossum",
+      "id": "uCwld9P3Pyk"
     }
   ],
   "comments": [
     {
-      "id": 1,
+      "id": "1",
       "content": "Questo è un commento di esempio.",
       "date": "2026-12-28",
       "author": 1,
       "postId": 1
     },
     {
-      "id": 2,
+      "id": "2",
       "content": "Ottima iniziativa, sapere che la biblioteca resta aperta fino a tardi è davvero utile durante la sessione.",
       "date": "2026-12-28",
       "author": 2,
       "postId": 1
     },
     {
-      "id": 8,
+      "id": "8",
       "content": "Perfetto per chi studia meglio la sera. La sala studio è aperta anche nel weekend?",
       "date": "2026-12-28",
       "author": 3,
       "postId": 1
     },
     {
-      "id": 9,
+      "id": "9",
       "content": "Grazie per l'informazione, in sessione un orario così lungo fa davvero comodo.",
       "date": "2026-12-28",
       "author": 4,
       "postId": 1
     },
     {
-      "id": 10,
+      "id": "10",
       "content": "Qualcuno sa se bisogna prenotare un posto oppure si può entrare liberamente?",
       "date": "2026-12-28",
       "author": 5,
       "postId": 1
     },
     {
-      "id": 3,
+      "id": "3",
       "content": "Ci sarò! Sapete già a che ora inizia la proiezione?",
       "date": "2026-12-29",
       "author": 3,
       "postId": 2
     },
     {
-      "id": 11,
+      "id": "11",
       "content": "Porto volentieri qualcosa da condividere. Ci sarà anche una selezione di corti?",
       "date": "2026-12-29",
       "author": 4,
       "postId": 2
     },
     {
-      "id": 12,
+      "id": "12",
       "content": "Bellissima idea per una serata diversa, spero di riuscire a venire!",
       "date": "2026-12-29",
       "author": 5,
       "postId": 2
     },
     {
-      "id": 13,
+      "id": "13",
       "content": "Si può partecipare anche senza prenotazione?",
       "date": "2026-12-29",
       "author": 6,
       "postId": 2
     },
     {
-      "id": 14,
+      "id": "14",
       "content": "Una proiezione all'aperto nel cortile dev'essere molto suggestiva.",
       "date": "2026-12-29",
       "author": 1,
       "postId": 2
     },
     {
-      "id": 4,
+      "id": "4",
       "content": "Bella idea, sarà una buona occasione per conoscere altri studenti del corso.",
       "date": "2026-12-30",
       "author": 2,
       "postId": 3
     },
     {
-      "id": 15,
+      "id": "15",
       "content": "È previsto un momento per fare domande ai docenti?",
       "date": "2026-12-30",
       "author": 3,
       "postId": 3
     },
     {
-      "id": 16,
+      "id": "16",
       "content": "Parteciperò, mi interessa conoscere meglio il percorso del corso.",
       "date": "2026-12-30",
       "author": 4,
       "postId": 3
     },
     {
-      "id": 17,
+      "id": "17",
       "content": "Ottima occasione anche per chi inizierà l'università il prossimo semestre.",
       "date": "2026-12-30",
       "author": 5,
       "postId": 3
     },
     {
-      "id": 18,
+      "id": "18",
       "content": "Sapete in quale aula si terrà l'incontro?",
       "date": "2026-12-30",
       "author": 6,
       "postId": 3
     },
     {
-      "id": 5,
+      "id": "5",
       "content": "Volentieri! Dove ci si incontra per iniziare la passeggiata?",
       "date": "2027-01-03",
       "author": 4,
       "postId": 4
     },
     {
-      "id": 19,
+      "id": "19",
       "content": "Ci sarò, fa sempre piacere dare una mano per il centro storico.",
       "date": "2027-01-03",
       "author": 5,
       "postId": 4
     },
     {
-      "id": 20,
+      "id": "20",
       "content": "Bella iniziativa! Quanto durerà la passeggiata?",
       "date": "2027-01-03",
       "author": 6,
       "postId": 4
     },
     {
-      "id": 21,
+      "id": "21",
       "content": "Posso partecipare anche se riesco a raggiungervi solo più tardi?",
       "date": "2027-01-03",
       "author": 1,
       "postId": 4
     },
     {
-      "id": 22,
+      "id": "22",
       "content": "Un piccolo gesto condiviso può fare una grande differenza.",
       "date": "2027-01-03",
       "author": 2,
       "postId": 4
     },
     {
-      "id": 6,
+      "id": "6",
       "content": "Mi interessa molto, posso partecipare anche se non ho ancora un progetto definito?",
       "date": "2027-01-05",
       "author": 5,
       "postId": 5
     },
     {
-      "id": 23,
+      "id": "23",
       "content": "Certo, mi piacerebbe partecipare anche solo per imparare qualcosa di nuovo.",
       "date": "2027-01-05",
       "author": 6,
       "postId": 5
     },
     {
-      "id": 24,
+      "id": "24",
       "content": "Si lavora in gruppo o ognuno porta avanti la propria idea?",
       "date": "2027-01-05",
       "author": 1,
       "postId": 5
     },
     {
-      "id": 25,
+      "id": "25",
       "content": "Ottima occasione per confrontarsi e trovare nuove ispirazioni.",
       "date": "2027-01-05",
       "author": 2,
       "postId": 5
     },
     {
-      "id": 26,
+      "id": "26",
       "content": "Serve portare un computer o basta un quaderno per iniziare?",
       "date": "2027-01-05",
       "author": 3,
       "postId": 5
     },
     {
-      "id": 7,
+      "id": "7",
       "content": "Che bella occasione per conoscere persone da tutto il mondo, ci vediamo in piazza!",
       "date": "2027-01-08",
       "author": 6,
       "postId": 6
     },
     {
-      "id": 27,
+      "id": "27",
       "content": "Ci sarò! Posso portare un piatto tipico da condividere?",
       "date": "2027-01-08",
       "author": 1,
       "postId": 6
     },
     {
-      "id": 28,
+      "id": "28",
       "content": "Che bella idea per fare amicizia e scoprire nuove culture.",
       "date": "2027-01-08",
       "author": 2,
       "postId": 6
     },
     {
-      "id": 29,
+      "id": "29",
       "content": "L'ingresso è libero o bisogna iscriversi prima?",
       "date": "2027-01-08",
       "author": 3,
       "postId": 6
     },
     {
-      "id": 30,
+      "id": "30",
       "content": "Ci vediamo in piazza, porterò qualcosa da mangiare!",
       "date": "2027-01-08",
       "author": 4,
@@ -287,5 +305,6 @@
     }
   ],
   "users": [],
-  "favourites": []
+  "favourites": [],
+  "$schema": "./node_modules/json-server/schema.json"
 }

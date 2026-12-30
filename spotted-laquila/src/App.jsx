@@ -1,20 +1,36 @@
+import { useState } from 'react'
 import {Route, Routes} from 'react-router'
 import TopBar from './components/TopBar'
 import HomePage from './pages/HomePage'
 import LostFoundPage from './pages/LostFoundPage'
 import ProfilePage from './pages/ProfilePage'
 import PostPage from './pages/PostPage'
-import './App.css'
-
+import NewPostPage from './pages/NewPostPage'
 import {
   HomeIcon,
   MapIcon,
   PencilSquareIcon,
 } from '@heroicons/react/24/outline'
+import './App.css'
 
+const initialProfile = {
+  avatarUrl: '',
+  fullName: 'Fiona',
+  username: 'fiona',
+  bio: 'Student at the University of L’Aquila.',
+  followers: 0,
+  following: 0,
+}
 
 
 function App() {
+  const [profile, setProfile] = useState(initialProfile)
+
+  // Keep profile data in App so the profile page and top bar share one source of truth.
+  const updateProfile = (changes) => {
+    setProfile((currentProfile) => ({ ...currentProfile, ...changes }))
+  }
+
   const navigation = [
     { label: 'Home', Icon: HomeIcon, location: '/' },
     { label: 'New post', Icon: PencilSquareIcon, location: '/newPost' },
@@ -22,12 +38,15 @@ function App() {
   ]
   return (
     <>
-      <TopBar sections={navigation} />
+      <TopBar sections={navigation} profile={profile} />
       <Routes>
         <Route path='/' element={ <HomePage/>}/>
-        {/* <Route path='/newPost' element={ <NewPostPage/>}/> */}
+        <Route path='/newPost' element={<NewPostPage />} />
         <Route path='/lost&found' element={ <LostFoundPage/>}/>
-        <Route path='/profile' element={ <ProfilePage/>}/>
+        <Route
+          path='/profile'
+          element={<ProfilePage profile={profile} onProfileChange={updateProfile} />}
+        />
         <Route path='/post/:id' element={ <PostPage/>}/>
       </Routes>
     </>

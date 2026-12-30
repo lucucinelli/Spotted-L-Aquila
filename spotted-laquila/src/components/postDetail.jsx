@@ -3,20 +3,17 @@ import {
     BanknotesIcon,
     CalendarDaysIcon,
     MapPinIcon,
-    PaperClipIcon,
     TagIcon,
     UserGroupIcon,
 } from "@heroicons/react/24/outline";
 import { getDate } from "../utils/formatUtils";
 import { getPostPrice } from "../utils/postUtils";
-import Attachment from "./Attachment";
 
 function PostDetail({ post, theme }) {
     const academic = post.category?.toLowerCase().includes("academic");
     const CategoryIcon = academic ? AcademicCapIcon : UserGroupIcon;
     const listingType = post.listing_type;
     const price = getPostPrice(post);
-    const attachments = Array.isArray(post.attachments) ? post.attachments : [];
     const image = post.imageUrl || `https://picsum.photos/seed/${post.id}/900/520`;
     const author = post.author || "Utente";
     const authorImage = post.authorImageUrl || `https://picsum.photos/seed/${encodeURIComponent(author)}/80/80`;
@@ -61,23 +58,6 @@ function PostDetail({ post, theme }) {
                 <p className="text-sm leading-6 text-slate-700 sm:text-base">
                     {post.content}
                 </p>
-                <section className={`mt-4 rounded-xl border bg-white/35 p-3 backdrop-blur-xl ${theme.panel}`}>
-                    <div className="flex items-center gap-2">
-                        <PaperClipIcon className={`h-4 w-4 ${theme.accent}`} aria-hidden="true" />
-                        <h2 className={`text-sm font-semibold ${theme.accent}`}>Allegati</h2>
-                    </div>
-                    {attachments.length > 0 ? (
-                        <ul className="mt-2 space-y-2">
-                            {attachments.map((attachment) => {
-                                return (
-                                    <Attachment key = {attachment.id} attachment={attachment} theme={theme}/>
-                                );
-                            })}
-                        </ul>
-                    ) : (
-                        <p className="mt-2 text-xs text-slate-500">Nessun allegato disponibile.</p>
-                    )}
-                </section>
                 {!academic && (listingType || price !== null) && (
                     <div className={`mt-4 grid gap-3 border-t pt-4 sm:grid-cols-2 ${theme.panel}`}>
                         {listingType && (

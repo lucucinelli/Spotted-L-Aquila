@@ -22,8 +22,7 @@ export const fetchPosts = () => request(`${URL}/${POST}`);
 export const fetchPostById = (id) => request(`${URL}/${POST}/${id}`);
 
 
-// da adattare alle nostre esigenze
-export const createPost = (title) => request(`${URL}/${POST}`, "POST", { title });
+export const createPost = (post) => request(`${URL}/${POST}`, "POST", post);
 
 // da adattare alle nostre esigenze
 export const editPost = (id, title) => request(`${URL}/${POST}/${id}`, "PATCH", { title });

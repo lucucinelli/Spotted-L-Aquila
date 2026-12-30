@@ -1,8 +1,9 @@
 import { NavLink } from 'react-router'
 import Logo from '../assets/logoUnivaq.png'
 import { BellIcon } from '@heroicons/react/24/outline'
+import ProfileAvatar from './ProfileAvatar'
 
-function TopBar({ sections }) {
+function TopBar({ sections, profile }) {
   const links = sections.map(({ label, Icon, location }) => (
     <NavLink
       key={location}
@@ -48,13 +49,12 @@ function TopBar({ sections }) {
             className="rounded-full p-1.5 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
           >
             <div className="flex items-center gap-2 text-base">
-              <span
-                className="grid h-10 w-10 place-items-center rounded-full bg-stone-700 text-sm font-semibold"
-                aria-hidden="true"
-              >
-                F
-              </span>
-              <span className="hidden sm:inline">Fiona</span>
+              <ProfileAvatar
+                src={profile.avatarUrl}
+                name={profile.fullName}
+                className="h-10 w-10 text-sm"
+              />
+              <span className="hidden sm:inline">{profile.fullName}</span>
             </div>
           </NavLink>
           <span className="relative grid h-10 w-10 place-items-center" aria-hidden="true">
@@ -68,5 +68,3 @@ function TopBar({ sections }) {
 }
 
 export default TopBar
-
-// TO DO: edit the profile, it's hardcoded
