@@ -1,4 +1,5 @@
 import { ArrowDownTrayIcon } from '@heroicons/react/24/outline'
+
 function Attachment({ attachment, theme }) {
     return (
         <li className={`flex items-center justify-between gap-3 rounded-lg border px-3 py-2 ${theme.panel} ${theme.subtle}`}>

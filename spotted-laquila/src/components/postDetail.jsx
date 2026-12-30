@@ -15,6 +15,7 @@ function PostDetail({ post, theme }) {
     const CategoryIcon = academic ? AcademicCapIcon : UserGroupIcon;
     const listingType = post.listing_type;
     const price = getPostPrice(post);
+    const attachments = Array.isArray(post.attachments) ? post.attachments : [];
     const image = post.imageUrl || `https://picsum.photos/seed/${post.id}/900/520`;
     const author = post.author || "Utente";
     const authorImage = post.authorImageUrl || `https://picsum.photos/seed/${encodeURIComponent(author)}/80/80`;
@@ -59,6 +60,26 @@ function PostDetail({ post, theme }) {
                 <p className="text-sm leading-6 text-slate-700 sm:text-base">
                     {post.content}
                 </p>
+                <div className={`mt-4 rounded-xl border p-3 ${theme.panel} ${theme.subtle}`}>
+                    <h2 className={`mb-2 text-sm font-semibold ${theme.accent}`}>
+                        Allegati
+                    </h2>
+                    {attachments.length > 0 ? (
+                        <ul className="space-y-2">
+                            {attachments.map((attachment) => (
+                                <Attachment
+                                    key={attachment.id ?? attachment.url ?? attachment.name}
+                                    attachment={attachment}
+                                    theme={theme}
+                                />
+                            ))}
+                        </ul>
+                    ) : (
+                        <p className="text-sm text-slate-600">
+                            Nessun allegato è disponibile
+                        </p>
+                    )}
+                </div>
                 {!academic && (listingType || price !== null) && (
                     <div className={`mt-4 grid gap-3 border-t pt-4 sm:grid-cols-2 ${theme.panel}`}>
                         {listingType && (
@@ -80,22 +101,6 @@ function PostDetail({ post, theme }) {
                             </div>
                         )}
                     </div>
-                )}
-                {post.attachments?.length > 0 && (
-                    <section className={`mt-5 border-t pt-4 ${theme.panel}`}>
-                        <h2 className={`mb-2 text-sm font-semibold ${theme.accent}`}>
-                            Attachments
-                        </h2>
-                        <ul className="space-y-2">
-                            {post.attachments.map((attachment) => (
-                                <Attachment
-                                    key={attachment.id ?? attachment.url}
-                                    attachment={attachment}
-                                    theme={theme}
-                                />
-                            ))}
-                        </ul>
-                    </section>
                 )}
             </div>
         </article>
